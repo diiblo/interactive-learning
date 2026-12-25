@@ -1,0 +1,7 @@
+<!-- App.razor : au sein de l'élément <head> EXISTANT -->
+<RadzenTheme Theme="material" />
+
+<!-- App.razor : à la fin du <body> EXISTANT, après le script Blazor -->
+<script src="_content/Radzen.Blazor/Radzen.Blazor.js"></script>
+
+<!-- Ne pas remplacer le document HTML entier par ce fichier. -->

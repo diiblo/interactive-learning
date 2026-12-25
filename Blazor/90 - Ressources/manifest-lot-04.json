@@ -1,0 +1,16 @@
+{
+  "lot": 4,
+  "chapitres": [
+    10,
+    11,
+    12
+  ],
+  "projets": [
+    "Quote Builder"
+  ],
+  "ateliers": 18,
+  "corriges": 18,
+  "suivi_unique": "01 - Tableau de bord.md",
+  "source_compilation": "non exécutée",
+  "version_tech": ".NET 10 / Interactive Server"
+}

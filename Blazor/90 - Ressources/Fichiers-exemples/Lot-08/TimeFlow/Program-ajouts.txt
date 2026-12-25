@@ -1,0 +1,16 @@
+// TimeFlow sur un IdentityLab généré en .NET 10 / Interactive Server.
+// En conservant la configuration Identity et ses tables :
+// dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version 10.*
+// dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.*
+// Dans Program.cs :
+using IdentityLab.TimeFlow.Data;
+using IdentityLab.TimeFlow.Services;
+using Microsoft.EntityFrameworkCore;
+// AVANT builder.Build():
+builder.Services.AddDbContextFactory<TimeFlowDbContext>(options =>
+    options.UseSqlite("Data Source=timeflow.db"));
+builder.Services.AddScoped<TimeFlowService>();
+// Les pages utilisent AuthenticationStateProvider déjà fourni par le modèle IdentityLab.
+// Ensuite : dotnet ef migrations add InitialTimeFlow --context TimeFlowDbContext
+//           dotnet ef database update --context TimeFlowDbContext
+// Ce fichier est un extrait : ne le coller pas comme deuxième Program.cs complet.

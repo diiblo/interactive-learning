@@ -1,0 +1,41 @@
+@page "/chargement-avance"
+@implements IDisposable
+<h1>Chargement avancé</h1>
+<label><input type="checkbox" @bind="simulerErreur" /> Simuler un échec</label>
+<button type="button" disabled="@busy" @onclick="RelancerAsync">Relancer</button>
+@if (busy) { <p role="status">Chargement en cours…</p> }
+else if (erreur is not null) { <p role="alert">@erreur</p> }
+else { <p role="status">@resultat</p> }
+
+@code {
+    private CancellationTokenSource? cts;
+    private bool busy;
+    private bool simulerErreur;
+    private string? erreur;
+    private string resultat = "Prêt";
+
+    private async Task RelancerAsync()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+        cts = new CancellationTokenSource();
+        var token = cts.Token;
+        busy = true;
+        erreur = null;
+        resultat = "";
+        try
+        {
+            await Task.Delay(700, token);
+            if (simulerErreur) throw new InvalidOperationException("Erreur simulée");
+            resultat = "3 objectifs récupérés (simulation)";
+        }
+        catch (OperationCanceledException) { /* page quittée ou relance */ }
+        catch (InvalidOperationException) { erreur = "Le chargement a échoué."; }
+        finally { busy = false; }
+    }
+    public void Dispose()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+    }
+}

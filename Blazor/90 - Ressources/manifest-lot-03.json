@@ -1,0 +1,16 @@
+{
+  "lot": 3,
+  "chapitres": [
+    7,
+    8,
+    9
+  ],
+  "framework": "net10.0",
+  "projet": "BlazorLab",
+  "fil_rouge": "CarnetDev V3",
+  "cours": 3,
+  "ateliers": 18,
+  "corriges": 18,
+  "sources": "Microsoft Learn / ASP.NET Core Blazor .NET 10",
+  "validation": "liens et structure vérifiés; compilation .NET non exécutée"
+}

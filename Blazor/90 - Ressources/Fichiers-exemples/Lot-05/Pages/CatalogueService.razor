@@ -1,0 +1,60 @@
+@page "/catalogue-service"
+@rendermode InteractiveServer
+@using Radzen
+@using Radzen.Blazor
+@using BlazorLab.Models
+@inject BlazorLab.Services.IResourceService Resources
+@inject DialogService Dialogs
+@inject NotificationService Notifications
+
+<h1>Catalogue piloté par un service</h1>
+<RadzenButton Text="Ajouter un exemple" Click="@Ajouter" />
+<RadzenDataGrid TItem="RessourceDev" Data="@items" AllowSorting="true"
+                AllowPaging="true" PageSize="3">
+    <Columns>
+        <RadzenDataGridColumn TItem="RessourceDev" Property="Titre" Title="Titre" />
+        <RadzenDataGridColumn TItem="RessourceDev" Property="Categorie" Title="Catégorie" />
+        <RadzenDataGridColumn TItem="RessourceDev" Property="DureeMinutes" Title="Minutes" />
+        <RadzenDataGridColumn TItem="RessourceDev" Title="Action">
+            <Template Context="r">
+                <RadzenButton Text="Supprimer" ButtonStyle="ButtonStyle.Danger"
+                              Click="@(() => Supprimer(r))" />
+            </Template>
+        </RadzenDataGridColumn>
+    </Columns>
+</RadzenDataGrid>
+<p role="status">@message</p>
+
+@code {
+    private IReadOnlyList<RessourceDev> items = Array.Empty<RessourceDev>();
+    private string message = string.Empty;
+    protected override void OnInitialized() => Reload();
+    private void Reload() => items = Resources.List();
+
+    private void Ajouter()
+    {
+        var result = Resources.Add("Blazor avancé", "Blazor", 40);
+        message = result.Message;
+        if (result.Success) Reload();
+    }
+
+    private async Task Supprimer(RessourceDev resource)
+    {
+        bool? confirm = await Dialogs.Confirm($"Supprimer {resource.Titre} ?", "Confirmation");
+        if (confirm != true) return;
+        if (!Resources.Delete(resource.Id))
+        {
+            message = "La ressource était déjà absente.";
+            return;
+        }
+        Reload();
+        message = "Ressource supprimée.";
+        Notifications.Notify(new NotificationMessage
+        {
+            Severity = NotificationSeverity.Success,
+            Summary = "Suppression réussie",
+            Detail = resource.Titre,
+            Duration = 3500
+        });
+    }
+}

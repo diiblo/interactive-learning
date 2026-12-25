@@ -1,0 +1,10 @@
+const titre = "JavaScript";
+const edition = 2026;
+const actif = true;
+const absence = null;
+let inconnu;
+console.log("titre :", typeof titre);
+console.log("edition :", typeof edition);
+console.log("actif :", typeof actif);
+console.log("absence :", typeof absence);
+console.log("inconnu :", typeof inconnu);

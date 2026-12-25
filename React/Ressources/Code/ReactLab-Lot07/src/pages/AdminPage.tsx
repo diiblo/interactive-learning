@@ -1,0 +1,3 @@
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../api/client';
+export function AdminPage(){const query=useQuery({queryKey:['audit'],queryFn:api.audit,retry:false});return <section><h1>Administration</h1><p>La route est masquée aux membres, mais la vraie protection se trouve dans <code>GET /api/admin/audit</code>.</p>{query.isPending?<p role="status">Chargement…</p>:query.isError?<p role="alert" className="error">Accès refusé ou API indisponible.</p>:<div className="card"><h2>Rapport réservé aux administrateurs</h2><p>{query.data.message}</p><p>{query.data.users} comptes de démo · {query.data.projects} projets</p><ul>{query.data.lastActions.map((action,i)=><li key={i}>{action}</li>)}</ul></div>}</section>;}

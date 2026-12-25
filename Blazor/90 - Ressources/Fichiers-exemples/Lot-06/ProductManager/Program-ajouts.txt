@@ -1,0 +1,9 @@
+// AJOUTS à Program.cs, avant builder.Build().
+// Imports en haut du fichier :
+// using BlazorLab.Data;
+// using BlazorLab.Services;
+// using Microsoft.EntityFrameworkCore;
+
+builder.Services.AddDbContextFactory<ProductDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ProductDb")));
+builder.Services.AddScoped<IProductStore, EfProductStore>();

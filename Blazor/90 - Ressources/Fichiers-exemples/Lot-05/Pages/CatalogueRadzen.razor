@@ -1,0 +1,55 @@
+@page "/catalogue-radzen"
+@rendermode InteractiveServer
+@using Radzen
+@using Radzen.Blazor
+@using BlazorLab.Models
+@inject DialogService Dialogs
+@inject NotificationService Notifications
+
+<h1>Catalogue de ressources (en mémoire)</h1>
+<p>Cette version utilise une liste privée au composant. La version du chapitre 15 utilisera un service.</p>
+<RadzenDataGrid TItem="RessourceDev" Data="@items" AllowPaging="true"
+                PageSize="2" AllowSorting="true" AllowFiltering="true">
+    <Columns>
+        <RadzenDataGridColumn TItem="RessourceDev" Property="Titre" Title="Titre" />
+        <RadzenDataGridColumn TItem="RessourceDev" Property="Categorie" Title="Catégorie" />
+        <RadzenDataGridColumn TItem="RessourceDev" Property="DureeMinutes" Title="Minutes" />
+        <RadzenDataGridColumn TItem="RessourceDev" Title="Actions">
+            <Template Context="r">
+                <RadzenButton Text="Choisir" Click="@(() => Choisir(r))" />
+                <RadzenButton Text="Supprimer" ButtonStyle="ButtonStyle.Danger"
+                              Click="@(() => Supprimer(r))" />
+            </Template>
+        </RadzenDataGridColumn>
+    </Columns>
+</RadzenDataGrid>
+<p role="status">Sélection : @(selection?.Titre ?? "Aucune")</p>
+
+@code {
+    private RessourceDev? selection;
+    private List<RessourceDev> items = new()
+    {
+        new() { Id=1, Titre="Razor", Categorie="Blazor", DureeMinutes=25 },
+        new() { Id=2, Titre="DI", Categorie="C#", DureeMinutes=35 },
+        new() { Id=3, Titre="Formulaires", Categorie="Blazor", DureeMinutes=45 },
+        new() { Id=4, Titre="Layout", Categorie="Blazor", DureeMinutes=20 }
+    };
+
+    private void Choisir(RessourceDev r) => selection = r;
+
+    private async Task Supprimer(RessourceDev r)
+    {
+        bool? confirmation = await Dialogs.Confirm($"Supprimer {r.Titre} ?", "Confirmation");
+        if (confirmation != true) return;
+        int removed = items.RemoveAll(x => x.Id == r.Id);
+        if (removed == 0) return;
+        if (selection?.Id == r.Id) selection = null;
+        Notifications.Notify(new NotificationMessage
+        {
+            Severity = NotificationSeverity.Success,
+            Summary = "Supprimée",
+            Detail = r.Titre,
+            Duration = 3500
+        });
+    }
+}

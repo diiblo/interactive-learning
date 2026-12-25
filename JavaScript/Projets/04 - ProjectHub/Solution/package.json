@@ -1,0 +1,8 @@
+{
+  "name": "projecthub-javascript-course",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {"start": "node src/main.mjs", "test": "node --test tests/*.test.mjs", "check": "node --check src/server.mjs && node --check src/db.mjs && node --check public/app.js"}
+}

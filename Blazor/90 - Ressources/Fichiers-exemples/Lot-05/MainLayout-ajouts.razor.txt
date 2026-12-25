@@ -1,0 +1,3 @@
+@* Insérer une fois dans le layout principal existant. *@
+<RadzenComponents @rendermode="InteractiveServer" />
+@* Garder la navigation existante, @Body et toutes les autres sections. *@

@@ -1,0 +1,10 @@
+// Ajouts commentés au Program.cs GÉNÉRÉ du projet IdentityLab (.NET 10).
+// 1. Dans le chaînage EXISTANT builder.Services.AddIdentityCore<ApplicationUser>()
+//    ajoute .AddRoles<IdentityRole>() avant .AddEntityFrameworkStores<ApplicationDbContext>();
+//    N'ajoute PAS un autre AddIdentityCore en parallèle.
+// 2. Ajoute une policy avant builder.Build():
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("AdministrerTemps", p => p.RequireRole("Administrateur"));
+// 3. Crée les rôles en tant que processus administratif maîtrisé.
+//    N'attribue jamais automatiquement Administrateur à tout inscrit.
+// 4. Vérifie la migration Identity et force la reconnexion après modification des rôles.

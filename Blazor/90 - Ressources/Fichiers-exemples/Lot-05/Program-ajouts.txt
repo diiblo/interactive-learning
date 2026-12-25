@@ -1,0 +1,7 @@
+// Ajouts dans Program.cs AVANT var app = builder.Build();
+// Ajouter également : using BlazorLab.Services;
+builder.Services.AddRadzenComponents();
+builder.Services.AddScoped<IResourceRepository, InMemoryResourceRepository>();
+builder.Services.AddScoped<IResourceService, ResourceService>();
+
+// Ne dupliquez pas les enregistrements existants (Razor, InteractiveServer, etc.).

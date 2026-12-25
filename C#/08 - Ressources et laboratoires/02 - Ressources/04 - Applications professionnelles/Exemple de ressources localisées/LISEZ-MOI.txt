@@ -1,0 +1,10 @@
+Exercice supplémentaire sur .resx : copie Messages.resx et Messages.fr.resx
+à la racine d’un projet console dont le namespace racine est DemoChapitre30.
+Ajoute dans Program.cs :
+using System.Globalization;
+using System.Reflection;
+using System.Resources;
+ResourceManager textes = new("DemoChapitre30.Messages", Assembly.GetExecutingAssembly());
+Console.WriteLine(textes.GetString("Accueil", CultureInfo.GetCultureInfo("en-US"))); // Welcome
+Console.WriteLine(textes.GetString("Accueil", CultureInfo.GetCultureInfo("fr-FR"))); // Bienvenue
+Cette variante dépend de la génération des ressources lors du build .NET.

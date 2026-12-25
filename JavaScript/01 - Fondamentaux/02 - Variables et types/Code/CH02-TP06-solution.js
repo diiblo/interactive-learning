@@ -1,0 +1,10 @@
+const nom = "Stylo rechargeable";
+const prixTexte = "7.20";
+const quantite = 4;
+const disponible = true;
+const prix = Number(prixTexte);
+const montant = prix * quantite;
+console.log(`Produit : ${nom}`);
+console.log(`Quantité : ${quantite}`);
+console.log(`Disponible : ${disponible}`);
+console.log(`Montant : ${montant.toFixed(2)} €`);

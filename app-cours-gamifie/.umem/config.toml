@@ -1,0 +1,12 @@
+[project]
+name = ""
+created_by = "universal-memory"
+
+[runtimes]
+enabled = [
+    "codex",
+    "antigravity",
+]
+
+[preferences]
+locale = "en"

@@ -1,0 +1,11 @@
+@page "/render-statique"
+<h1>Exemple Static SSR</h1>
+<p>Lieu : @RendererInfo.Name</p>
+<p>Interactif : @RendererInfo.IsInteractive</p>
+<p>Valeur : @counter</p>
+<button @onclick="Incrementer">Essayer le clic</button>
+@code {
+    private int counter;
+    private void Incrementer() => counter++;
+}
+@* Static SSR uniquement si Routes ne définit pas de mode interactif global. *@

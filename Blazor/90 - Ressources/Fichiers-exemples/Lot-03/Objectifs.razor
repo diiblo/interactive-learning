@@ -1,0 +1,51 @@
+@page "/objectifs"
+@using BlazorLab.Components.Shared
+<PageTitle>Objectifs — CarnetDev</PageTitle>
+
+<h1>CarnetDev V3</h1>
+<EnteteObjectifs Titre="Mes objectifs" SousTitre="Je progresse par la pratique" />
+<CarteContenu>
+    <p>Ajoute un objectif, puis marque-le comme terminé.</p>
+    <SaisieObjectif @bind-Value="nouveauTitre" />
+    <button type="button" @onclick="Ajouter">Ajouter</button>
+</CarteContenu>
+
+<p role="status">@objectifs.Count objectif(s), @objectifs.Count(o => o.Termine) terminé(s).</p>
+<ul>
+    @foreach (var objectif in objectifs)
+    {
+        <ObjectifLigne @key="objectif.Id" Id="@objectif.Id"
+                      Titre="@objectif.Titre" Termine="@objectif.Termine"
+                      OnToggle="Basculer" />
+    }
+</ul>
+
+@code {
+    private sealed class Objectif(int id, string titre)
+    {
+        public int Id { get; } = id;
+        public string Titre { get; } = titre;
+        public bool Termine { get; set; }
+    }
+
+    private readonly List<Objectif> objectifs = [
+        new(1, "Lire le chapitre 07"),
+        new(2, "Pratiquer le binding")
+    ];
+    private int prochainId = 3;
+    private string nouveauTitre = "";
+
+    private void Basculer(int id)
+    {
+        var item = objectifs.FirstOrDefault(o => o.Id == id);
+        if (item is not null) item.Termine = !item.Termine;
+    }
+
+    private void Ajouter()
+    {
+        var titre = nouveauTitre.Trim();
+        if (titre.Length == 0) return;
+        objectifs.Add(new Objectif(prochainId++, titre));
+        nouveauTitre = "";
+    }
+}

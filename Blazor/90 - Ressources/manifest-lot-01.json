@@ -1,0 +1,18 @@
+{
+  "formation": "Blazor Learning by Doing",
+  "version": "1.0",
+  "lot": 1,
+  "chapitres_disponibles": [
+    1,
+    2,
+    3
+  ],
+  "chapitres_prevus": 30,
+  "ateliers_disponibles": 18,
+  "corriges_disponibles": 18,
+  "projets_disponibles": 0,
+  "projets_prevus": 5,
+  "fichiers": 56,
+  "conventions": "Un seul dashboard central, un dossier par chapitre, cumul sans lots imbriqués",
+  "verification": "Archivage et navigation Obsidian vérifiés; tests de compilation .NET non réalisés (SDK absent dans cet environnement)."
+}

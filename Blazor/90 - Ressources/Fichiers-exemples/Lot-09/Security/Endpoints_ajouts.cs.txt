@@ -1,0 +1,23 @@
+// Extrait d'exemple À INSÉRER dans le Program.cs du PROJET SERVEUR après configuration Identity/EF.
+// Nécessite : using Microsoft.AspNetCore.Identity;
+// using Microsoft.EntityFrameworkCore; using System.Security.Claims;
+// Et le TimeFlowDbContext déjà défini au lot 08.
+app.MapGet("/api/mes-temps", async (ClaimsPrincipal user, TimeFlowDbContext db) =>
+{
+    string? currentUserId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (currentUserId is null) return Results.Unauthorized();
+    var entries = await db.TimeEntries.AsNoTracking()
+        .Where(e => e.OwnerId == currentUserId)
+        .ToListAsync();
+    return Results.Ok(entries);
+}).RequireAuthorization();
+
+// Protection d'une ressource individuelle :
+app.MapGet("/api/temps/{id:guid}", async (Guid id, ClaimsPrincipal user, TimeFlowDbContext db) =>
+{
+    var uid = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (uid is null) return Results.Unauthorized();
+    var entry = await db.TimeEntries.AsNoTracking()
+        .SingleOrDefaultAsync(e => e.Id == id && e.OwnerId == uid);
+    return entry is null ? Results.NotFound() : Results.Ok(entry);
+}).RequireAuthorization();

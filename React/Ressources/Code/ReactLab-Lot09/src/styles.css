@@ -1,0 +1,18 @@
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172c44;background:#f5f8fc;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:850px;margin:auto;padding:1.2rem}
+header h1{font-size:clamp(1.7rem,4vw,2.6rem)}main{background:#fff;border:1px solid #cdd9e7;border-radius:1rem;padding:1.5rem;margin-bottom:2rem}
+button,input{font:inherit}button{background:#194c87;color:#fff;border:0;border-radius:.5rem;padding:.6rem 1.1rem;cursor:pointer}
+button:hover{background:#11365e}button.secondary{background:#e1eafa;color:#143b66}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cf5d0b;outline-offset:3px}
+.form-row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+input:not([type=checkbox]){border:2px solid #6e859a;border-radius:.4rem;padding:.55rem;min-width:12rem;max-width:100%}
+.search{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1.2rem 0}
+.task-list{padding-left:0;list-style:none;display:grid;gap:.7rem}
+.task{border:1px solid #d5dfea;border-radius:.55rem;padding:.8rem;background:#f8fafe}
+.task label{display:flex;align-items:center;gap:.65rem;cursor:pointer}
+.task input{width:1.1rem;height:1.1rem}.completed{text-decoration:line-through}
+.stats{display:flex;flex-wrap:wrap;gap:1rem}.stats p{background:#eaf3ff;border-radius:.5rem;padding:.65rem;margin:0}
+[role=alert]{color:#9a2525;font-weight:600}.skip-link{position:absolute;top:-5rem;background:white;padding:.75rem;z-index:10}
+.skip-link:focus{top:.4rem;left:.4rem}
+@media(max-width:550px){main{margin:0 .5rem 1rem;padding:1rem}.form-row{align-items:stretch;flex-direction:column}.form-row input,.form-row button{width:100%}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .15s ease}}

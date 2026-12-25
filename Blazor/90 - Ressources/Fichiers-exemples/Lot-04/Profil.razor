@@ -1,0 +1,24 @@
+@page "/profil"
+@using BlazorLab.Models
+<h1>Mon profil</h1>
+<EditForm Model="@profil" FormName="profil" OnValidSubmit="Valider" OnInvalidSubmit="Invalide">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <p><label for="nom-profil">Nom</label>
+        <InputText id="nom-profil" @bind-Value="profil.Nom" />
+        <ValidationMessage For="@(() => profil.Nom)" /></p>
+    <p><label for="email-profil">Email</label>
+        <InputText id="email-profil" @bind-Value="profil.Email" />
+        <ValidationMessage For="@(() => profil.Email)" /></p>
+    <p><label for="annees-profil">Années d'expérience</label>
+        <InputNumber id="annees-profil" @bind-Value="profil.Experience" />
+        <ValidationMessage For="@(() => profil.Experience)" /></p>
+    <button type="submit">Vérifier mon profil</button>
+</EditForm>
+<p role="status">@message</p>
+@code {
+    private ProfilContact profil = new();
+    private string message = "";
+    private void Valider() => message = "Profil validé (non enregistré en base)";
+    private void Invalide() => message = "Corrige les champs indiqués";
+}

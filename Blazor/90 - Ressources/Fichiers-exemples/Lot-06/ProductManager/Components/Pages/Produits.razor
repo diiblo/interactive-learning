@@ -1,0 +1,134 @@
+@page "/produits"
+@rendermode InteractiveServer
+@using BlazorLab.Models
+@using BlazorLab.Services
+@inject IProductStore Store
+
+<PageTitle>Product Manager</PageTitle>
+<h1>Product Manager</h1>
+
+@if (chargement) { <p>Chargement…</p> }
+@if (message is not null) { <p role="status">@message</p> }
+@if (erreur is not null) { <p role="alert">@erreur</p> }
+
+<EditForm Model="form" OnValidSubmit="Sauvegarder" FormName="produit" @key="form">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div><label>Nom <InputText @bind-Value="form.Nom" /></label></div>
+    <div><label>Prix € <InputNumber @bind-Value="form.Prix" /></label></div>
+    <div><label>Stock <InputNumber @bind-Value="form.Stock" /></label></div>
+    <div><label>Catégorie
+        <InputSelect @bind-Value="form.CategorieId">
+            <option value="0">— Choisir —</option>
+            @foreach (var c in categories) { <option value="@c.Id">@c.Nom</option> }
+        </InputSelect>
+    </label></div>
+    <button type="submit" disabled="@chargement">@(form.Id == 0 ? "Ajouter" : "Enregistrer")</button>
+    <button type="button" @onclick="Nouveau" disabled="@chargement">Nouveau</button>
+</EditForm>
+
+<label>Rechercher par nom
+    <input type="search" @bind="recherche" @bind:event="oninput" />
+</label>
+@if (!chargement && produitsFiltres.Count == 0)
+{
+    <p>Aucun produit correspondant.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var p in produitsFiltres)
+        {
+            <tr @key="p.Id">
+                <td>@p.Nom</td><td>@p.Categorie</td><td>@p.Prix.ToString("0.00") €</td><td>@p.Stock</td>
+                <td>
+                    <button @onclick="() => Modifier(p)" disabled="@chargement">Modifier</button>
+                    @if (aSupprimer == p.Id)
+                    {
+                        <button @onclick="() => ConfirmerSuppression(p.Id)" disabled="@chargement">Confirmer</button>
+                        <button @onclick="() => aSupprimer = null">Annuler</button>
+                    }
+                    else
+                    {
+                        <button @onclick="() => aSupprimer = p.Id" disabled="@chargement">Supprimer</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<ProduitLigne> produits = [];
+    private List<CategorieOption> categories = [];
+    private ProduitFormulaire form = new();
+    private bool chargement;
+    private string recherche = "";
+    private int? aSupprimer;
+    private string? erreur;
+    private string? message;
+    private List<ProduitLigne> produitsFiltres => produits
+        .Where(p => p.Nom.Contains(recherche ?? "", StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    protected override async Task OnInitializedAsync() => await Recharger();
+
+    private async Task Recharger()
+    {
+        if (chargement) return;
+        chargement = true;
+        erreur = null;
+        try
+        {
+            categories = (await Store.CategoriesAsync()).ToList();
+            produits = (await Store.ListerAsync()).ToList();
+        }
+        catch (Exception)
+        {
+            erreur = "Impossible de lire la base de données. Vérifie la connexion SQL.";
+        }
+        finally { chargement = false; }
+    }
+
+    private void Nouveau()
+    {
+        form = new(); aSupprimer = null; message = null; erreur = null;
+    }
+    private void Modifier(ProduitLigne p)
+    {
+        form = new ProduitFormulaire { Id=p.Id, Nom=p.Nom,
+            Prix=p.Prix, Stock=p.Stock, CategorieId=p.CategorieId };
+        aSupprimer = null; message = null; erreur = null;
+    }
+
+    private async Task Sauvegarder()
+    {
+        if (chargement) return;
+        try
+        {
+            await Store.SauverAsync(form);
+            form = new();
+            message = "Produit enregistré.";
+            await Recharger();
+        }
+        catch (ArgumentException ex) { erreur = ex.Message; }
+        catch (KeyNotFoundException) { erreur = "Produit introuvable."; }
+        catch (Exception) { erreur = "Impossible d'enregistrer ce produit."; }
+    }
+
+    private async Task ConfirmerSuppression(int id)
+    {
+        if (chargement || aSupprimer != id) return;
+        try
+        {
+            var supprime = await Store.SupprimerAsync(id);
+            aSupprimer = null;
+            message = supprime ? "Produit supprimé." : "Le produit n'existe plus.";
+            await Recharger();
+        }
+        catch (Exception) { erreur = "Suppression impossible."; }
+    }
+}

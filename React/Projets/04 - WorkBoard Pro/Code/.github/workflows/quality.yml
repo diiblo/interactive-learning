@@ -1,0 +1,17 @@
+# Exemple de CI : nécessite package-lock.json généré et commité.
+name: quality
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:domain
+      - run: npm run test:api
+      - run: npm run build

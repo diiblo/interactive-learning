@@ -1,0 +1,14 @@
+.site { max-width: 860px; margin: 0 auto; padding: 1rem; }
+.site-header, .site-footer { padding: 1rem 0; }
+.site main { padding: 1.5rem 0; }
+.card {
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #fff;
+}
+.skills { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; }
+.skills li { background: #e9f0ff; border-radius: 20px; padding: .4rem .8rem; }
+a { color: #1645a5; }
+a:focus-visible { outline: 3px solid #1645a5; outline-offset: 3px; }

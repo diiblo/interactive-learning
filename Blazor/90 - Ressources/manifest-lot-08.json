@@ -1,0 +1,13 @@
+{
+  "lot": 8,
+  "chapitres": [
+    22,
+    23,
+    24
+  ],
+  "tp": 18,
+  "corriges": 18,
+  "project": 3,
+  "new_files": 62,
+  "warning": "Fragments pédagogiques non compilés; doivent être intégrés puis testés dans .NET 10 localement."
+}

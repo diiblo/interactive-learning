@@ -1,0 +1,21 @@
+{
+  "parcours": "Blazor Learning by Doing",
+  "lot": 10,
+  "chapitres": [
+    28,
+    29,
+    30
+  ],
+  "ateliers_lot": 18,
+  "corriges_lot": 18,
+  "projets_ajoutes": [
+    "Projet 04 - TeamDesk",
+    "Projet 05 - Application autonome"
+  ],
+  "chapitres_cumulatifs": 30,
+  "ateliers_cumulatifs": 180,
+  "corriges_cumulatifs": 180,
+  "situation_tests_code": "non exécutés : SDK .NET absent du système de préparation",
+  "arborescence": "une seule racine et un seul tableau de bord",
+  "sources_officielles": "90 - Ressources/27 - Sources officielles - Lot 10.md"
+}

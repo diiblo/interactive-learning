@@ -1,0 +1,4 @@
+<!-- Ajoute ces trois liens dans Components/Layout/NavMenu.razor, sans supprimer les routes du lot 02 -->
+<NavLink href="/actions">Actions</NavLink>
+<NavLink href="/saisie">Saisie</NavLink>
+<NavLink href="/objectifs">Objectifs</NavLink>

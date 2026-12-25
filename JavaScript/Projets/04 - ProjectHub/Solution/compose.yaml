@@ -1,0 +1,16 @@
+services:
+  projecthub:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      NODE_ENV: development
+      DEMO_USERS_JSON: ${DEMO_USERS_JSON:?Définir DEMO_USERS_JSON pour le test local}
+      DB_FILE: /data/projecthub.sqlite
+    volumes:
+      - projecthub_data:/data
+    restart: unless-stopped
+volumes:
+  projecthub_data:

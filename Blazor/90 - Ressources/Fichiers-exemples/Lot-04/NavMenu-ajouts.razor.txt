@@ -1,0 +1,6 @@
+<!-- Fusionner les liens dans le NavMenu.razor existant (ne pas écraser le menu). -->
+<NavLink href="/chargement-avance">Chargement avancé</NavLink>
+<NavLink href="/favoris">Favoris</NavLink>
+<NavLink href="/resume-favoris">Résumé favoris</NavLink>
+<NavLink href="/profil">Profil</NavLink>
+<NavLink href="/devis">Quote Builder</NavLink>

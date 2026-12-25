@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "snapshots": [
+    {
+      "action": "write_fact",
+      "created_at": "2026-12-22T21:10:13.729283Z",
+      "hash": "ca59fa57908ac09c4caac829c3c5dac94f218b7fd8786d72f7dc59bf0ecfc722",
+      "id": "8e436562-123a-4bff-b592-40c81ba9e2df",
+      "origin": "repository",
+      "previous_file_existed": true,
+      "relative_path": ".umem/memory/facts.jsonl",
+      "schema_version": 1,
+      "scope": "project",
+      "status": "created",
+      "timestamp": "2026-12-22T21:10:13.729283Z",
+      "updated_at": "2026-12-22T21:10:13.729283Z"
+    },
+    {
+      "action": "write_fact",
+      "created_at": "2026-12-22T21:10:16.934056Z",
+      "hash": "b4b8526de3a8e9d242711cd08d177d4872da991b1a5555468ee0a3e4397ffd16",
+      "id": "ec3c48e3-f9c2-4b17-953e-b889d6fa0c13",
+      "origin": "repository",
+      "previous_file_existed": true,
+      "relative_path": ".umem/memory/facts.jsonl",
+      "schema_version": 1,
+      "scope": "project",
+      "status": "created",
+      "timestamp": "2026-12-22T21:10:16.934056Z",
+      "updated_at": "2026-12-22T21:10:16.934056Z"
+    },
+    {
+      "action": "write_fact",
+      "created_at": "2026-12-23T18:20:31.709833Z",
+      "hash": "ebbdd44fb1637e4f23d3071eee8c045f3fcd0b333475a346469ee8c3a3c4867e",
+      "id": "ffe07012-8633-4fa6-aaa9-944c6dffe686",
+      "origin": "repository",
+      "previous_file_existed": true,
+      "relative_path": ".umem/memory/facts.jsonl",
+      "schema_version": 1,
+      "scope": "project",
+      "status": "created",
+      "timestamp": "2026-12-23T18:20:31.709833Z",
+      "updated_at": "2026-12-23T18:20:31.709833Z"
+    },
+    {
+      "action": "write_fact",
+      "created_at": "2026-12-23T20:05:16.224634Z",
+      "hash": "89f21031a5425ec65a2be007d928f29a1eaff7581eeadddaa5646840c64b65eb",
+      "id": "887fc2fd-d1d3-46a7-8f8b-17253ad788f0",
+      "origin": "repository",
+      "previous_file_existed": true,
+      "relative_path": ".umem/memory/facts.jsonl",
+      "schema_version": 1,
+      "scope": "project",
+      "status": "created",
+      "timestamp": "2026-12-23T20:05:16.224634Z",
+      "updated_at": "2026-12-23T20:05:16.224634Z"
+    },
+    {
+      "action": "write_fact",
+      "created_at": "2026-12-23T20:05:18.962855Z",
+      "hash": "82efa8526fe9322db38b47acae984925d92971f949663a22b17cd238c8473468",
+      "id": "d36bf1f1-e1ba-46cb-99d7-709a4720bdb8",
+      "origin": "repository",
+      "previous_file_existed": true,
+      "relative_path": ".umem/memory/facts.jsonl",
+      "schema_version": 1,
+      "scope": "project",
+      "status": "created",
+      "timestamp": "2026-12-23T20:05:18.962855Z",
+      "updated_at": "2026-12-23T20:05:18.962855Z"
+    }
+  ]
+}

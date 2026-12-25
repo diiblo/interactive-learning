@@ -1,0 +1,7 @@
+// Exemple pour une Blazor Web App avec interactivité serveur activée.
+// À ADAPTER dans le Program.cs généré : ne pas dupliquer les appels existants.
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+// Après builder.Build() et la configuration middleware :
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+// Components/_Imports.razor :
+// @using static Microsoft.AspNetCore.Components.Web.RenderMode

@@ -1,0 +1,30 @@
+@page "/atelier-statistiques"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.QuickGrid
+
+<PageTitle>Statistiques catalogue</PageTitle>
+<h1>Tableau de bord catalogue</h1>
+<label for="recherche">Recherche</label>
+<input id="recherche" @bind="recherche" @bind:event="oninput" />
+<p>@Visibles.Count() produits visibles</p>
+<p>Valeur visible : @Visibles.Sum(p => p.Prix * p.Stock).ToString("C")</p>
+<QuickGrid Items="Visibles.AsQueryable()" Pagination="pagination">
+    <PropertyColumn Property="@(p => p.Nom)" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Prix)" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Stock)" Sortable="true" />
+</QuickGrid>
+<Paginator State="pagination" />
+@code {
+    private string recherche = "";
+    private PaginationState pagination = new() { ItemsPerPage = 5 };
+    private sealed record Ligne(string Nom, decimal Prix, int Stock);
+    private readonly List<Ligne> tout = new()
+    {
+        new("Clavier", 49.90m, 8), new("Souris", 20m, 3),
+        new("Écran", 199m, 2), new("Carnet", 5.50m, 10),
+        new("Stylo", 2m, 25), new("Casque", 79m, 4),
+        new("Câble", 12m, 5), new("Support", 35m, 7)
+    };
+    private IEnumerable<Ligne> Visibles => tout.Where(p => p.Nom.Contains(
+        recherche.Trim(), StringComparison.OrdinalIgnoreCase));
+}

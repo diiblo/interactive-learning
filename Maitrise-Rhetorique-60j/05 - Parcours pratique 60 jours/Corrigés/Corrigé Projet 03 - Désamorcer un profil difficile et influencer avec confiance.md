@@ -1,0 +1,7 @@
+# Corrigé Projet 03 — Désamorcer un profil difficile et influencer avec confiance
+
+1. **Confiance et ouverture (Ch. 08)** : recadrage mental (« Je viens résoudre un problème concret, pas prouver ma valeur ») + 3 respirations lentes ; posture ancrée, regard posé, débit calme. *Ouverture* : « Bonjour à tous. Je vous propose aujourd'hui une simplification concrète testée sur le terrain, avec des résultats mesurables dès 30 jours. »
+2. **Désamorçage d'Hervé (Ch. 07)** : « Je partage complètement votre exigence, Hervé : personne ne veut d'une usine à gaz qui ralentit les équipes. C'est précisément pour éviter ça que nous proposons un pilote léger. Quel est le principal point de friction que vous voulez absolument éviter ? »
+3. **Influence & adaptation (Ch. 07 & 08)** : *Autorité / Analytique (Élodie)* : présenter 3 indicateurs chiffrés (temps gagné, coût, risque maîtrisé) sur une page synthétique. *Preuve sociale* : citer les retours positifs de l'équipe pilote. *Réciprocité* : proposer de prendre en charge tout le paramétrage initial. *Adaptation Introverti (Sami)* : lui remettre le mémo d'une page, lui demander calmement son avis sans le presser et lui laisser 24 h pour envoyer ses remarques écrites avant validation finale.
+
+**Pourquoi cette solution :** Maîtriser sa propre assurance, désamorcer l'hostilité sans escalade et adapter les leviers d'influence à chaque style décisionnel permet de rallier même un comité hétérogène.

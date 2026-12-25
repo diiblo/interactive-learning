@@ -1,0 +1,7 @@
+@page "/admin-temps"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Policy = "AdministrerTemps")]
+<PageTitle>Administration — TimeFlow</PageTitle>
+<h1>Administration</h1>
+<p>Route réservée aux comptes satisfaisant la policy.</p>
+<!-- Ne PAS afficher ici toutes les saisies privées par défaut. -->

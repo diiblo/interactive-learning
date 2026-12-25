@@ -1,0 +1,31 @@
+@page "/parcours"
+@using BlazorLab.Components.Shared
+<PageTitle>Mon parcours — CarnetDev</PageTitle>
+
+<BadgeParcours />
+<h1>Mon parcours</h1>
+<p>Formation : @nomFormation</p>
+
+@if (coursPret)
+{
+    <p class="text-success">Parcours prêt.</p>
+}
+else
+{
+    <p>Préparation en cours.</p>
+}
+
+<h2>Chapitres terminés en théorie</h2>
+<ol>
+    @foreach (var chapitre in chapitres)
+    {
+        <li>@chapitre</li>
+    }
+</ol>
+
+@code {
+    private string nomFormation = "Blazor de A à Z";
+    private bool coursPret = true;
+    private readonly List<string> chapitres =
+        ["01 — Comprendre Blazor", "02 — Installer l'environnement", "03 — CarnetDev V1"];
+}

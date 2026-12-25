@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:3001"
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      PORT: 3001
+      SERVE_STATIC: "true"
+      MSSQL_HOST: ${MSSQL_HOST:-sqlserver}
+      MSSQL_PORT: ${MSSQL_PORT:-1433}
+      MSSQL_USER: ${MSSQL_USER:-sa}
+      MSSQL_PASSWORD: ${MSSQL_PASSWORD:-StrongPassw0rd!2025}
+    restart: unless-stopped
+
+  # Optional SQL Server 2022 Linux container for live T-SQL execution:
+  #   docker compose --profile sql up -d --build
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    profiles: ["sql"]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-StrongPassw0rd!2025}
+    ports:
+      - "${MSSQL_EXTERNAL_PORT:-1433}:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  mssql_data:

@@ -1,0 +1,25 @@
+@page "/favoris"
+@using BlazorLab.Services
+@inject FavorisService Favoris
+<h1>Favoris</h1>
+<label for="titre-favori">Nouveau favori</label>
+<input id="titre-favori" @bind="titre" @bind:event="oninput" />
+<button @onclick="Ajouter">Ajouter</button>
+<p>@message</p>
+<ul>
+@foreach (var item in Favoris.Titres)
+{
+    <li @key="item">@item <button @onclick="() => Favoris.Supprimer(item)">Retirer</button></li>
+}
+</ul>
+<NavLink href="/resume-favoris">Résumé</NavLink>
+
+@code {
+    private string titre = "";
+    private string message = "";
+    private void Ajouter()
+    {
+        message = Favoris.Ajouter(titre) ? "Ajouté" : "Saisie vide ou doublon";
+        titre = "";
+    }
+}

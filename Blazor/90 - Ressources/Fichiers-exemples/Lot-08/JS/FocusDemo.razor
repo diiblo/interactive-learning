@@ -1,0 +1,32 @@
+@page "/focus-demo"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+<PageTitle>Interop JS</PageTitle>
+<h1>Utiliser le navigateur</h1>
+<input @ref="inputRef" placeholder="Un titre" />
+<button @onclick="FocusAsync" disabled="@(module is null)">Placer le curseur</button>
+@code {
+    private ElementReference inputRef;
+    private IJSObjectReference? module;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/browserTools.js");
+            StateHasChanged();
+        }
+    }
+    private async Task FocusAsync()
+    {
+        if (module is not null) await module.InvokeVoidAsync("focusElement", inputRef);
+    }
+    public async ValueTask DisposeAsync()
+    {
+        if (module is null) return;
+        try { await module.DisposeAsync(); }
+        catch (JSDisconnectedException) { /* circuit serveur fermé */ }
+    }
+}

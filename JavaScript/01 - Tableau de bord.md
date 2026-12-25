@@ -1,0 +1,237 @@
+# Tableau de bord — JavaScript Learning by Doing
+
+> **Tableau de bord unique** : conserve ce fichier avec tes cases cochées. Lors des prochains lots, n’écrase pas cette note si tu as déjà commencé. Les liens des futurs chapitres seront ajoutés dans les pages de navigation.
+
+**Objectif final :** 30 chapitres, 180 TP, 5 projets. **Lots disponibles :** 01–10, chapitres 01–30 (180 TP corrigés).
+
+## Avancement des 30 chapitres
+
+### Partie I — Fondamentaux
+- [ ] **[[01 - Fondamentaux/01 - Comprendre JavaScript/00 - Parcours|Chapitre 01]]** · Comprendre JavaScript et préparer son environnement
+  - [ ] [[01 - Fondamentaux/01 - Comprendre JavaScript/TP/TP 01 - Premier message dans Node|TP 01]] — Premier message dans Node
+  - [ ] [[01 - Fondamentaux/01 - Comprendre JavaScript/TP/TP 02 - Relier un fichier JavaScript à HTML|TP 02]] — Relier un fichier JavaScript à HTML
+  - [ ] [[01 - Fondamentaux/01 - Comprendre JavaScript/TP/TP 03 - Comparer navigateur et Node|TP 03]] — Comparer navigateur et Node
+  - [ ] [[01 - Fondamentaux/01 - Comprendre JavaScript/TP/TP 04 - Réparer un script en erreur|TP 04]] — Réparer un script en erreur
+  - [ ] [[01 - Fondamentaux/01 - Comprendre JavaScript/TP/TP 05 - Journaliser plusieurs étapes|TP 05]] — Journaliser plusieurs étapes
+  - [ ] [[01 - Fondamentaux/01 - Comprendre JavaScript/TP/TP 06 - Créer un diagnostic de démarrage|TP 06]] — Créer un diagnostic de démarrage
+- [ ] **[[01 - Fondamentaux/02 - Variables et types/00 - Parcours|Chapitre 02]]** · Variables, types de données et conversions
+  - [ ] [[01 - Fondamentaux/02 - Variables et types/TP/TP 01 - Déclarer puis mettre à jour un compteur|TP 01]] — Déclarer puis mettre à jour un compteur
+  - [ ] [[01 - Fondamentaux/02 - Variables et types/TP/TP 02 - Observer cinq types de valeurs|TP 02]] — Observer cinq types de valeurs
+  - [ ] [[01 - Fondamentaux/02 - Variables et types/TP/TP 03 - Composer une fiche avec un template literal|TP 03]] — Composer une fiche avec un template literal
+  - [ ] [[01 - Fondamentaux/02 - Variables et types/TP/TP 04 - Convertir un prix reçu comme texte|TP 04]] — Convertir un prix reçu comme texte
+  - [ ] [[01 - Fondamentaux/02 - Variables et types/TP/TP 05 - Identifier une conversion numérique impossible|TP 05]] — Identifier une conversion numérique impossible
+  - [ ] [[01 - Fondamentaux/02 - Variables et types/TP/TP 06 - Créer une fiche produit chiffrée|TP 06]] — Créer une fiche produit chiffrée
+- [ ] **[[01 - Fondamentaux/03 - Operateurs et conditions/00 - Parcours|Chapitre 03]]** · Opérateurs, comparaisons et conditions
+  - [ ] [[01 - Fondamentaux/03 - Operateurs et conditions/TP/TP 01 - Calculer un budget et une répartition|TP 01]] — Calculer un budget et une répartition
+  - [ ] [[01 - Fondamentaux/03 - Operateurs et conditions/TP/TP 02 - Comparer sans conversion implicite|TP 02]] — Comparer sans conversion implicite
+  - [ ] [[01 - Fondamentaux/03 - Operateurs et conditions/TP/TP 03 - Évaluer une autorisation à plusieurs critères|TP 03]] — Évaluer une autorisation à plusieurs critères
+  - [ ] [[01 - Fondamentaux/03 - Operateurs et conditions/TP/TP 04 - Appliquer un tarif selon l’âge|TP 04]] — Appliquer un tarif selon l’âge
+  - [ ] [[01 - Fondamentaux/03 - Operateurs et conditions/TP/TP 05 - Calculer une appréciation scolaire|TP 05]] — Calculer une appréciation scolaire
+  - [ ] [[01 - Fondamentaux/03 - Operateurs et conditions/TP/TP 06 - Mini-projet : une caisse avec remise et TVA|TP 06]] — Mini-projet : une caisse avec remise et TVA
+- [ ] **[[01 - Fondamentaux/04 - Boucles et repetitions/00 - Parcours|Chapitre 04]]** · Boucles et structures répétitives
+  - [ ] [[01 - Fondamentaux/04 - Boucles et repetitions/TP/TP 01 - Compter de 1 a 10|TP 01]] — Compter de 1 a 10
+  - [ ] [[01 - Fondamentaux/04 - Boucles et repetitions/TP/TP 02 - Construire une table de multiplication|TP 02]] — Construire une table de multiplication
+  - [ ] [[01 - Fondamentaux/04 - Boucles et repetitions/TP/TP 03 - Additionner les nombres pairs|TP 03]] — Additionner les nombres pairs
+  - [ ] [[01 - Fondamentaux/04 - Boucles et repetitions/TP/TP 04 - Simuler une epargne avec while|TP 04]] — Simuler une epargne avec while
+  - [ ] [[01 - Fondamentaux/04 - Boucles et repetitions/TP/TP 05 - Verifier si un nombre est premier|TP 05]] — Verifier si un nombre est premier
+  - [ ] [[01 - Fondamentaux/04 - Boucles et repetitions/TP/TP 06 - Produire un rapport de caisse sur 30 commandes|TP 06]] — Produire un rapport de caisse sur 30 commandes
+- [ ] **[[01 - Fondamentaux/05 - Fonctions et callbacks/00 - Parcours|Chapitre 05]]** · Fonctions, paramètres, portée et callbacks
+  - [ ] [[01 - Fondamentaux/05 - Fonctions et callbacks/TP/TP 01 - Ecrire une fonction saluer|TP 01]] — Ecrire une fonction saluer
+  - [ ] [[01 - Fondamentaux/05 - Fonctions et callbacks/TP/TP 02 - Calculer un prix remisé|TP 02]] — Calculer un prix remisé
+  - [ ] [[01 - Fondamentaux/05 - Fonctions et callbacks/TP/TP 03 - Utiliser des parametres par defaut|TP 03]] — Utiliser des parametres par defaut
+  - [ ] [[01 - Fondamentaux/05 - Fonctions et callbacks/TP/TP 04 - Distinguer portee locale et globale|TP 04]] — Distinguer portee locale et globale
+  - [ ] [[01 - Fondamentaux/05 - Fonctions et callbacks/TP/TP 05 - Passer une fonction en callback|TP 05]] — Passer une fonction en callback
+  - [ ] [[01 - Fondamentaux/05 - Fonctions et callbacks/TP/TP 06 - Construire un devis avec des fonctions|TP 06]] — Construire un devis avec des fonctions
+- [ ] **[[01 - Fondamentaux/06 - Tableaux et objets/00 - Parcours|Chapitre 06]]** · Tableaux, objets et manipulation des données
+  - [ ] [[01 - Fondamentaux/06 - Tableaux et objets/TP/TP 01 - Manipuler un tableau de courses|TP 01]] — Manipuler un tableau de courses
+  - [ ] [[01 - Fondamentaux/06 - Tableaux et objets/TP/TP 02 - Calculer la moyenne de prix|TP 02]] — Calculer la moyenne de prix
+  - [ ] [[01 - Fondamentaux/06 - Tableaux et objets/TP/TP 03 - Creer un objet produit|TP 03]] — Creer un objet produit
+  - [ ] [[01 - Fondamentaux/06 - Tableaux et objets/TP/TP 04 - Rechercher un produit par identifiant|TP 04]] — Rechercher un produit par identifiant
+  - [ ] [[01 - Fondamentaux/06 - Tableaux et objets/TP/TP 05 - Vendre un article en securite|TP 05]] — Vendre un article en securite
+  - [ ] [[01 - Fondamentaux/06 - Tableaux et objets/TP/TP 06 - Mini-projet inventaire magasin|TP 06]] — Mini-projet inventaire magasin
+
+### Partie II — Navigateur et DOM
+- [ ] **[[02 - Navigateur et DOM/07 - Methodes de tableaux/00 - Parcours|Chapitre 07]]** · Méthodes de tableaux, destructuration, spread et rest
+  - [ ] [[02 - Navigateur et DOM/07 - Methodes de tableaux/TP/TP 01 - Calculer des prix TTC|TP 01]] — Calculer des prix TTC
+  - [ ] [[02 - Navigateur et DOM/07 - Methodes de tableaux/TP/TP 02 - Isoler les stocks faibles|TP 02]] — Isoler les stocks faibles
+  - [ ] [[02 - Navigateur et DOM/07 - Methodes de tableaux/TP/TP 03 - Rechercher et vérifier une collection|TP 03]] — Rechercher et vérifier une collection
+  - [ ] [[02 - Navigateur et DOM/07 - Methodes de tableaux/TP/TP 04 - Totaliser un panier avec reduce|TP 04]] — Totaliser un panier avec reduce
+  - [ ] [[02 - Navigateur et DOM/07 - Methodes de tableaux/TP/TP 05 - Copier un produit sans le muter|TP 05]] — Copier un produit sans le muter
+  - [ ] [[02 - Navigateur et DOM/07 - Methodes de tableaux/TP/TP 06 - Mini-rapport d’inventaire|TP 06]] — Mini-rapport d’inventaire
+- [ ] **[[02 - Navigateur et DOM/08 - Manipuler le DOM/00 - Parcours|Chapitre 08]]** · Comprendre et manipuler le DOM
+  - [ ] [[02 - Navigateur et DOM/08 - Manipuler le DOM/TP/TP 01 - Modifier un titre avec textContent|TP 01]] — Modifier un titre avec textContent
+  - [ ] [[02 - Navigateur et DOM/08 - Manipuler le DOM/TP/TP 02 - Changer l’apparence avec classList|TP 02]] — Changer l’apparence avec classList
+  - [ ] [[02 - Navigateur et DOM/08 - Manipuler le DOM/TP/TP 03 - Construire une liste avec createElement|TP 03]] — Construire une liste avec createElement
+  - [ ] [[02 - Navigateur et DOM/08 - Manipuler le DOM/TP/TP 04 - Afficher des fiches sans innerHTML|TP 04]] — Afficher des fiches sans innerHTML
+  - [ ] [[02 - Navigateur et DOM/08 - Manipuler le DOM/TP/TP 05 - Construire une fiche accessible|TP 05]] — Construire une fiche accessible
+  - [ ] [[02 - Navigateur et DOM/08 - Manipuler le DOM/TP/TP 06 - Mini-tableau de bord de stock|TP 06]] — Mini-tableau de bord de stock
+- [ ] **[[02 - Navigateur et DOM/09 - Evenements et formulaires/00 - Parcours|Chapitre 09]]** · Événements, écouteurs et formulaires
+  - [ ] [[02 - Navigateur et DOM/09 - Evenements et formulaires/TP/TP 01 - Compteur avec addEventListener|TP 01]] — Compteur avec addEventListener
+  - [ ] [[02 - Navigateur et DOM/09 - Evenements et formulaires/TP/TP 02 - Prévisualiser une saisie|TP 02]] — Prévisualiser une saisie
+  - [ ] [[02 - Navigateur et DOM/09 - Evenements et formulaires/TP/TP 03 - Intercepter un formulaire|TP 03]] — Intercepter un formulaire
+  - [ ] [[02 - Navigateur et DOM/09 - Evenements et formulaires/TP/TP 04 - Supprimer une ligne par délégation|TP 04]] — Supprimer une ligne par délégation
+  - [ ] [[02 - Navigateur et DOM/09 - Evenements et formulaires/TP/TP 05 - Filtrer une liste en direct|TP 05]] — Filtrer une liste en direct
+  - [ ] [[02 - Navigateur et DOM/09 - Evenements et formulaires/TP/TP 06 - Mini-catalogue interactif|TP 06]] — Mini-catalogue interactif
+- [ ] **[[02 - Navigateur et DOM/10 - Validation et stockage/00 - Parcours|Chapitre 10]]** · Validation des saisies et stockage local
+  - [ ] [[02 - Navigateur et DOM/10 - Validation et stockage/TP/TP 01 - Valider un pseudonyme|TP 01]] — Valider un pseudonyme
+  - [ ] [[02 - Navigateur et DOM/10 - Validation et stockage/TP/TP 02 - Contrôler une quantité|TP 02]] — Contrôler une quantité
+  - [ ] [[02 - Navigateur et DOM/10 - Validation et stockage/TP/TP 03 - Afficher une contrainte personnalisée|TP 03]] — Afficher une contrainte personnalisée
+  - [ ] [[02 - Navigateur et DOM/10 - Validation et stockage/TP/TP 04 - Mémoriser un thème|TP 04]] — Mémoriser un thème
+  - [ ] [[02 - Navigateur et DOM/10 - Validation et stockage/TP/TP 05 - Charger un JSON sans planter|TP 05]] — Charger un JSON sans planter
+  - [ ] [[02 - Navigateur et DOM/10 - Validation et stockage/TP/TP 06 - Construire un carnet persistant|TP 06]] — Construire un carnet persistant
+- [ ] **[[02 - Navigateur et DOM/11 - Modules ES/00 - Parcours|Chapitre 11]]** · Modules ES, import/export et organisation du code
+  - [ ] [[02 - Navigateur et DOM/11 - Modules ES/TP/TP 01 - Importer des fonctions nommées|TP 01]] — Importer des fonctions nommées
+  - [ ] [[02 - Navigateur et DOM/11 - Modules ES/TP/TP 02 - Importer un export par défaut|TP 02]] — Importer un export par défaut
+  - [ ] [[02 - Navigateur et DOM/11 - Modules ES/TP/TP 03 - Observer une portée de module|TP 03]] — Observer une portée de module
+  - [ ] [[02 - Navigateur et DOM/11 - Modules ES/TP/TP 04 - Séparer logique et affichage|TP 04]] — Séparer logique et affichage
+  - [ ] [[02 - Navigateur et DOM/11 - Modules ES/TP/TP 05 - Mettre à jour des données par module|TP 05]] — Mettre à jour des données par module
+  - [ ] [[02 - Navigateur et DOM/11 - Modules ES/TP/TP 06 - Assembler un carnet modulaire|TP 06]] — Assembler un carnet modulaire
+- [ ] **[[02 - Navigateur et DOM/12 - Application interactive/00 - Parcours|Chapitre 12]]** · Construire une application interactive et réutilisable
+  - [ ] [[02 - Navigateur et DOM/12 - Application interactive/TP/TP 01 - Modifier un modèle sans muter|TP 01]] — Modifier un modèle sans muter
+  - [ ] [[02 - Navigateur et DOM/12 - Application interactive/TP/TP 02 - Relier formulaire et vue|TP 02]] — Relier formulaire et vue
+  - [ ] [[02 - Navigateur et DOM/12 - Application interactive/TP/TP 03 - Rechercher et filtrer sans perdre|TP 03]] — Rechercher et filtrer sans perdre
+  - [ ] [[02 - Navigateur et DOM/12 - Application interactive/TP/TP 04 - Persister les tâches|TP 04]] — Persister les tâches
+  - [ ] [[02 - Navigateur et DOM/12 - Application interactive/TP/TP 05 - Rendre les actions accessibles|TP 05]] — Rendre les actions accessibles
+  - [ ] [[02 - Navigateur et DOM/12 - Application interactive/TP/TP 06 - Assembler une mini TaskLite|TP 06]] — Assembler une mini TaskLite
+
+### Partie III — Asynchronisme et API
+- [ ] **[[03 - Asynchronisme et API/13 - Event Loop et timers/00 - Parcours|Chapitre 13]]** · Exécution synchrone, Event Loop et timers
+  - [ ] [[03 - Asynchronisme et API/13 - Event Loop et timers/TP/TP 01 - Tracer la pile synchrone|TP 01]] — Tracer la pile synchrone
+  - [ ] [[03 - Asynchronisme et API/13 - Event Loop et timers/TP/TP 02 - Observer un timer nul|TP 02]] — Observer un timer nul
+  - [ ] [[03 - Asynchronisme et API/13 - Event Loop et timers/TP/TP 03 - Annuler une notification|TP 03]] — Annuler une notification
+  - [ ] [[03 - Asynchronisme et API/13 - Event Loop et timers/TP/TP 04 - Arrêter un intervalle|TP 04]] — Arrêter un intervalle
+  - [ ] [[03 - Asynchronisme et API/13 - Event Loop et timers/TP/TP 05 - Comparer microtâche et timer|TP 05]] — Comparer microtâche et timer
+  - [ ] [[03 - Asynchronisme et API/13 - Event Loop et timers/TP/TP 06 - Planifier un rappel unique|TP 06]] — Planifier un rappel unique
+- [ ] **[[03 - Asynchronisme et API/14 - Promises et async-await/00 - Parcours|Chapitre 14]]** · Promises et async/await
+  - [ ] [[03 - Asynchronisme et API/14 - Promises et async-await/TP/TP 01 - Résoudre une promesse|TP 01]] — Résoudre une promesse
+  - [ ] [[03 - Asynchronisme et API/14 - Promises et async-await/TP/TP 02 - Récupérer un rejet|TP 02]] — Récupérer un rejet
+  - [ ] [[03 - Asynchronisme et API/14 - Promises et async-await/TP/TP 03 - Chaîner des transformations|TP 03]] — Chaîner des transformations
+  - [ ] [[03 - Asynchronisme et API/14 - Promises et async-await/TP/TP 04 - Attendre un résultat avec async|TP 04]] — Attendre un résultat avec async
+  - [ ] [[03 - Asynchronisme et API/14 - Promises et async-await/TP/TP 05 - Charger plusieurs prix en parallèle|TP 05]] — Charger plusieurs prix en parallèle
+  - [ ] [[03 - Asynchronisme et API/14 - Promises et async-await/TP/TP 06 - Faire un bilan de chargement|TP 06]] — Faire un bilan de chargement
+- [ ] **[[03 - Asynchronisme et API/15 - HTTP JSON et Fetch/00 - Parcours|Chapitre 15]]** · HTTP, JSON et requêtes avec Fetch
+  - [ ] [[03 - Asynchronisme et API/15 - HTTP JSON et Fetch/TP/TP 01 - Lire un catalogue JSON|TP 01]] — Lire un catalogue JSON
+  - [ ] [[03 - Asynchronisme et API/15 - HTTP JSON et Fetch/TP/TP 02 - Rechercher avec des paramètres|TP 02]] — Rechercher avec des paramètres
+  - [ ] [[03 - Asynchronisme et API/15 - HTTP JSON et Fetch/TP/TP 03 - Distinguer HTTP 404 et réseau|TP 03]] — Distinguer HTTP 404 et réseau
+  - [ ] [[03 - Asynchronisme et API/15 - HTTP JSON et Fetch/TP/TP 04 - Lire du texte ou du JSON|TP 04]] — Lire du texte ou du JSON
+  - [ ] [[03 - Asynchronisme et API/15 - HTTP JSON et Fetch/TP/TP 05 - Envoyer un objet JSON|TP 05]] — Envoyer un objet JSON
+  - [ ] [[03 - Asynchronisme et API/15 - HTTP JSON et Fetch/TP/TP 06 - Afficher un catalogue distant|TP 06]] — Afficher un catalogue distant
+- [ ] **[[03 - Asynchronisme et API/16 - Erreurs et annulation/00 - Parcours|Chapitre 16]]** · Gestion des erreurs, chargements et annulation des requêtes
+  - [ ] [[03 - Asynchronisme et API/16 - Erreurs et annulation/TP/TP 01 - Reconnaître une erreur HTTP|TP 01]] — Reconnaître une erreur HTTP
+  - [ ] [[03 - Asynchronisme et API/16 - Erreurs et annulation/TP/TP 02 - Afficher les états d’un chargement|TP 02]] — Afficher les états d’un chargement
+  - [ ] [[03 - Asynchronisme et API/16 - Erreurs et annulation/TP/TP 03 - Annuler une requête trop lente|TP 03]] — Annuler une requête trop lente
+  - [ ] [[03 - Asynchronisme et API/16 - Erreurs et annulation/TP/TP 04 - Éviter les résultats de recherche périmés|TP 04]] — Éviter les résultats de recherche périmés
+  - [ ] [[03 - Asynchronisme et API/16 - Erreurs et annulation/TP/TP 05 - Réessayer une lecture temporairement indisponible|TP 05]] — Réessayer une lecture temporairement indisponible
+  - [ ] [[03 - Asynchronisme et API/16 - Erreurs et annulation/TP/TP 06 - Construire un panneau de chargement robuste|TP 06]] — Construire un panneau de chargement robuste
+- [ ] **[[03 - Asynchronisme et API/17 - CRUD REST/00 - Parcours|Chapitre 17]]** · Opérations CRUD avec une API REST
+  - [ ] [[03 - Asynchronisme et API/17 - CRUD REST/TP/TP 01 - Lister et consulter un livre|TP 01]] — Lister et consulter un livre
+  - [ ] [[03 - Asynchronisme et API/17 - CRUD REST/TP/TP 02 - Créer un livre avec POST|TP 02]] — Créer un livre avec POST
+  - [ ] [[03 - Asynchronisme et API/17 - CRUD REST/TP/TP 03 - Remplacer une fiche avec PUT|TP 03]] — Remplacer une fiche avec PUT
+  - [ ] [[03 - Asynchronisme et API/17 - CRUD REST/TP/TP 04 - Modifier un seul champ avec PATCH|TP 04]] — Modifier un seul champ avec PATCH
+  - [ ] [[03 - Asynchronisme et API/17 - CRUD REST/TP/TP 05 - Supprimer un livre et traiter 204|TP 05]] — Supprimer un livre et traiter 204
+  - [ ] [[03 - Asynchronisme et API/17 - CRUD REST/TP/TP 06 - Assembler une interface CRUD|TP 06]] — Assembler une interface CRUD
+- [ ] **[[03 - Asynchronisme et API/18 - npm Vite et architecture/00 - Parcours|Chapitre 18]]** · npm, Vite et organisation d’une application connectée
+  - [ ] [[03 - Asynchronisme et API/18 - npm Vite et architecture/TP/TP 01 - Créer un package npm|TP 01]] — Créer un package npm
+  - [ ] [[03 - Asynchronisme et API/18 - npm Vite et architecture/TP/TP 02 - Démarrer un projet Vite vanilla|TP 02]] — Démarrer un projet Vite vanilla
+  - [ ] [[03 - Asynchronisme et API/18 - npm Vite et architecture/TP/TP 03 - Séparer service API et affichage|TP 03]] — Séparer service API et affichage
+  - [ ] [[03 - Asynchronisme et API/18 - npm Vite et architecture/TP/TP 04 - Configurer l’URL d’une API|TP 04]] — Configurer l’URL d’une API
+  - [ ] [[03 - Asynchronisme et API/18 - npm Vite et architecture/TP/TP 05 - Vérifier une fonction avec node:test|TP 05]] — Vérifier une fonction avec node:test
+  - [ ] [[03 - Asynchronisme et API/18 - npm Vite et architecture/TP/TP 06 - Assembler une mini-application modulaire|TP 06]] — Assembler une mini-application modulaire
+
+### Partie IV — JavaScript avance
+- [ ] **[[04 - JavaScript avance/19 - Scope closures et this/00 - Parcours|Chapitre 19]]** · Scope, closures, this, call, apply et bind
+  - [ ] [[04 - JavaScript avance/19 - Scope closures et this/TP/TP 01 - Comprendre la portee lexicale|TP 01]] — Comprendre la portee lexicale
+  - [ ] [[04 - JavaScript avance/19 - Scope closures et this/TP/TP 02 - Creer un compteur prive|TP 02]] — Creer un compteur prive
+  - [ ] [[04 - JavaScript avance/19 - Scope closures et this/TP/TP 03 - Capturer le bon indice dans une boucle|TP 03]] — Capturer le bon indice dans une boucle
+  - [ ] [[04 - JavaScript avance/19 - Scope closures et this/TP/TP 04 - Comprendre this et bind|TP 04]] — Comprendre this et bind
+  - [ ] [[04 - JavaScript avance/19 - Scope closures et this/TP/TP 05 - Pratiquer call apply et bind|TP 05]] — Pratiquer call apply et bind
+  - [ ] [[04 - JavaScript avance/19 - Scope closures et this/TP/TP 06 - Construire un limiteur en closure|TP 06]] — Construire un limiteur en closure
+- [ ] **[[04 - JavaScript avance/20 - Prototypes classes et heritage/00 - Parcours|Chapitre 20]]** · Prototypes, classes, héritage et encapsulation
+  - [ ] [[04 - JavaScript avance/20 - Prototypes classes et heritage/TP/TP 01 - Partager une methode via prototype|TP 01]] — Partager une methode via prototype
+  - [ ] [[04 - JavaScript avance/20 - Prototypes classes et heritage/TP/TP 02 - Construire une delegation avec Object.create|TP 02]] — Construire une delegation avec Object.create
+  - [ ] [[04 - JavaScript avance/20 - Prototypes classes et heritage/TP/TP 03 - Modeliser un livre avec class|TP 03]] — Modeliser un livre avec class
+  - [ ] [[04 - JavaScript avance/20 - Prototypes classes et heritage/TP/TP 04 - Encapsuler un solde avec champ prive|TP 04]] — Encapsuler un solde avec champ prive
+  - [ ] [[04 - JavaScript avance/20 - Prototypes classes et heritage/TP/TP 05 - Heriter et personnaliser une methode|TP 05]] — Heriter et personnaliser une methode
+  - [ ] [[04 - JavaScript avance/20 - Prototypes classes et heritage/TP/TP 06 - Construire un panier encapsule|TP 06]] — Construire un panier encapsule
+- [ ] **[[04 - JavaScript avance/21 - Immutabilite et fonctions pures/00 - Parcours|Chapitre 21]]** · Immutabilité, références et programmation fonctionnelle
+  - [ ] [[04 - JavaScript avance/21 - Immutabilite et fonctions pures/TP/TP 01 - Comparer copie et reference|TP 01]] — Comparer copie et reference
+  - [ ] [[04 - JavaScript avance/21 - Immutabilite et fonctions pures/TP/TP 02 - Copier correctement un objet imbrique|TP 02]] — Copier correctement un objet imbrique
+  - [ ] [[04 - JavaScript avance/21 - Immutabilite et fonctions pures/TP/TP 03 - Mettre a jour un tableau sans mutation|TP 03]] — Mettre a jour un tableau sans mutation
+  - [ ] [[04 - JavaScript avance/21 - Immutabilite et fonctions pures/TP/TP 04 - Composer un pipeline de calculs purs|TP 04]] — Composer un pipeline de calculs purs
+  - [ ] [[04 - JavaScript avance/21 - Immutabilite et fonctions pures/TP/TP 05 - Trier sans modifier la source|TP 05]] — Trier sans modifier la source
+  - [ ] [[04 - JavaScript avance/21 - Immutabilite et fonctions pures/TP/TP 06 - Construire un reducteur de stock immutable|TP 06]] — Construire un reducteur de stock immutable
+- [ ] **[[04 - JavaScript avance/22 - Collections dates et regex/00 - Parcours|Chapitre 22]]** · Collections, dates et expressions régulières
+  - [ ] [[04 - JavaScript avance/22 - Collections dates et regex/TP/TP 01 - Compter les statuts avec Map|TP 01]] — Compter les statuts avec Map
+  - [ ] [[04 - JavaScript avance/22 - Collections dates et regex/TP/TP 02 - Extraire les étiquettes uniques|TP 02]] — Extraire les étiquettes uniques
+  - [ ] [[04 - JavaScript avance/22 - Collections dates et regex/TP/TP 03 - Trier des échéances ISO|TP 03]] — Trier des échéances ISO
+  - [ ] [[04 - JavaScript avance/22 - Collections dates et regex/TP/TP 04 - Afficher une date et un montant|TP 04]] — Afficher une date et un montant
+  - [ ] [[04 - JavaScript avance/22 - Collections dates et regex/TP/TP 05 - Valider un identifiant par regex|TP 05]] — Valider un identifiant par regex
+  - [ ] [[04 - JavaScript avance/22 - Collections dates et regex/TP/TP 06 - Produire un rapport de tickets|TP 06]] — Produire un rapport de tickets
+- [ ] **[[04 - JavaScript avance/23 - Architecture et patterns/00 - Parcours|Chapitre 23]]** · Architecture modulaire et patterns
+  - [ ] [[04 - JavaScript avance/23 - Architecture et patterns/TP/TP 01 - Séparer les sélecteurs du rendu|TP 01]] — Séparer les sélecteurs du rendu
+  - [ ] [[04 - JavaScript avance/23 - Architecture et patterns/TP/TP 02 - Créer un dépôt en mémoire|TP 02]] — Créer un dépôt en mémoire
+  - [ ] [[04 - JavaScript avance/23 - Architecture et patterns/TP/TP 03 - Construire un bus d événements|TP 03]] — Construire un bus d événements
+  - [ ] [[04 - JavaScript avance/23 - Architecture et patterns/TP/TP 04 - Centraliser un état avec un store|TP 04]] — Centraliser un état avec un store
+  - [ ] [[04 - JavaScript avance/23 - Architecture et patterns/TP/TP 05 - Créer un adaptateur de stockage|TP 05]] — Créer un adaptateur de stockage
+  - [ ] [[04 - JavaScript avance/23 - Architecture et patterns/TP/TP 06 - Assembler un service par injection|TP 06]] — Assembler un service par injection
+- [ ] **[[04 - JavaScript avance/24 - Debug tests et qualite/00 - Parcours|Chapitre 24]]** · Débogage, tests et qualité
+  - [ ] [[04 - JavaScript avance/24 - Debug tests et qualite/TP/TP 01 - Diagnostiquer un faux défaut de valeur|TP 01]] — Diagnostiquer un faux défaut de valeur
+  - [ ] [[04 - JavaScript avance/24 - Debug tests et qualite/TP/TP 02 - Valider des données aux frontières|TP 02]] — Valider des données aux frontières
+  - [ ] [[04 - JavaScript avance/24 - Debug tests et qualite/TP/TP 03 - Écrire une fonction unitaire testable|TP 03]] — Écrire une fonction unitaire testable
+  - [ ] [[04 - JavaScript avance/24 - Debug tests et qualite/TP/TP 04 - Tester les transitions autorisées|TP 04]] — Tester les transitions autorisées
+  - [ ] [[04 - JavaScript avance/24 - Debug tests et qualite/TP/TP 05 - Injecter une horloge de test|TP 05]] — Injecter une horloge de test
+  - [ ] [[04 - JavaScript avance/24 - Debug tests et qualite/TP/TP 06 - Fiabiliser un traitement de commandes|TP 06]] — Fiabiliser un traitement de commandes
+
+### Partie V — Node et production
+- [ ] **[[05 - Node et production/25 - Runtime Node et modules/00 - Parcours|Chapitre 25]]** · Découvrir Node.js, son runtime et ses modules
+  - [ ] [[05 - Node et production/25 - Runtime Node et modules/TP/TP 01 - Inspecter la version de Node|TP 01]] — Inspecter la version de Node
+  - [ ] [[05 - Node et production/25 - Runtime Node et modules/TP/TP 02 - Distinguer API Node et API navigateur|TP 02]] — Distinguer API Node et API navigateur
+  - [ ] [[05 - Node et production/25 - Runtime Node et modules/TP/TP 03 - Lire les informations de la machine|TP 03]] — Lire les informations de la machine
+  - [ ] [[05 - Node et production/25 - Runtime Node et modules/TP/TP 04 - Séparer une fonction en module ES|TP 04]] — Séparer une fonction en module ES
+  - [ ] [[05 - Node et production/25 - Runtime Node et modules/TP/TP 05 - Décoder des arguments de lancement|TP 05]] — Décoder des arguments de lancement
+  - [ ] [[05 - Node et production/25 - Runtime Node et modules/TP/TP 06 - Prévoir l’ordre des tâches asynchrones|TP 06]] — Prévoir l’ordre des tâches asynchrones
+- [ ] **[[05 - Node et production/26 - Fichiers processus et CLI/00 - Parcours|Chapitre 26]]** · Manipuler fichiers, processus et outils CLI
+  - [ ] [[05 - Node et production/26 - Fichiers processus et CLI/TP/TP 01 - Construire un chemin portable|TP 01]] — Construire un chemin portable
+  - [ ] [[05 - Node et production/26 - Fichiers processus et CLI/TP/TP 02 - Écrire et relire une fiche JSON|TP 02]] — Écrire et relire une fiche JSON
+  - [ ] [[05 - Node et production/26 - Fichiers processus et CLI/TP/TP 03 - Lister seulement des fichiers Markdown|TP 03]] — Lister seulement des fichiers Markdown
+  - [ ] [[05 - Node et production/26 - Fichiers processus et CLI/TP/TP 04 - Analyser un CSV simple|TP 04]] — Analyser un CSV simple
+  - [ ] [[05 - Node et production/26 - Fichiers processus et CLI/TP/TP 05 - Décoder les commandes d’un outil CLI|TP 05]] — Décoder les commandes d’un outil CLI
+  - [ ] [[05 - Node et production/26 - Fichiers processus et CLI/TP/TP 06 - Produire un rapport depuis une CLI|TP 06]] — Produire un rapport depuis une CLI
+- [ ] **[[05 - Node et production/27 - Serveur HTTP et REST/00 - Parcours|Chapitre 27]]** · Créer un serveur HTTP et une API REST
+  - [ ] [[05 - Node et production/27 - Serveur HTTP et REST/TP/TP 01 - Répondre avec un serveur HTTP|TP 01]] — Répondre avec un serveur HTTP
+  - [ ] [[05 - Node et production/27 - Serveur HTTP et REST/TP/TP 02 - Renvoyer du JSON avec les bons statuts|TP 02]] — Renvoyer du JSON avec les bons statuts
+  - [ ] [[05 - Node et production/27 - Serveur HTTP et REST/TP/TP 03 - Créer des routes de lecture REST|TP 03]] — Créer des routes de lecture REST
+  - [ ] [[05 - Node et production/27 - Serveur HTTP et REST/TP/TP 04 - Accepter une création POST validée|TP 04]] — Accepter une création POST validée
+  - [ ] [[05 - Node et production/27 - Serveur HTTP et REST/TP/TP 05 - Modifier et supprimer une ressource|TP 05]] — Modifier et supprimer une ressource
+  - [ ] [[05 - Node et production/27 - Serveur HTTP et REST/TP/TP 06 - Construire une mini-API REST de livres|TP 06]] — Construire une mini-API REST de livres
+- [ ] **[[05 - Node et production/28 - SQLite et validation/00 - Parcours|Chapitre 28]]** · SQLite et validation serveur
+  - [ ] [[05 - Node et production/28 - SQLite et validation/TP/TP 01 - Créer une base SQLite en mémoire|TP 01]] — Créer une base SQLite en mémoire
+  - [ ] [[05 - Node et production/28 - SQLite et validation/TP/TP 02 - Valider un livre côté serveur|TP 02]] — Valider un livre côté serveur
+  - [ ] [[05 - Node et production/28 - SQLite et validation/TP/TP 03 - Insérer et consulter avec des requêtes préparées|TP 03]] — Insérer et consulter avec des requêtes préparées
+  - [ ] [[05 - Node et production/28 - SQLite et validation/TP/TP 04 - Transférer un stock avec une transaction|TP 04]] — Transférer un stock avec une transaction
+  - [ ] [[05 - Node et production/28 - SQLite et validation/TP/TP 05 - Rechercher et paginer les livres|TP 05]] — Rechercher et paginer les livres
+  - [ ] [[05 - Node et production/28 - SQLite et validation/TP/TP 06 - Conserver les données après redémarrage|TP 06]] — Conserver les données après redémarrage
+- [ ] **[[05 - Node et production/29 - Tests et securite/00 - Parcours|Chapitre 29]]** · Tests integration et securite
+  - [ ] [[05 - Node et production/29 - Tests et securite/TP/TP 01 - Calculer un total testable|TP 01]] — Calculer un total testable
+  - [ ] [[05 - Node et production/29 - Tests et securite/TP/TP 02 - Tester un service avec injection de dépendances|TP 02]] — Tester un service avec injection de dépendances
+  - [ ] [[05 - Node et production/29 - Tests et securite/TP/TP 03 - Limiter un corps JSON reçu en HTTP|TP 03]] — Limiter un corps JSON reçu en HTTP
+  - [ ] [[05 - Node et production/29 - Tests et securite/TP/TP 04 - Générer des sessions non prévisibles|TP 04]] — Générer des sessions non prévisibles
+  - [ ] [[05 - Node et production/29 - Tests et securite/TP/TP 05 - Autoriser les opérations sur un projet|TP 05]] — Autoriser les opérations sur un projet
+  - [ ] [[05 - Node et production/29 - Tests et securite/TP/TP 06 - Limiter une série de requêtes|TP 06]] — Limiter une série de requêtes
+- [ ] **[[05 - Node et production/30 - Production et CI-CD/00 - Parcours|Chapitre 30]]** · Production Docker et CI-CD
+  - [ ] [[05 - Node et production/30 - Production et CI-CD/TP/TP 01 - Créer un index pour une recherche fréquente|TP 01]] — Créer un index pour une recherche fréquente
+  - [ ] [[05 - Node et production/30 - Production et CI-CD/TP/TP 02 - Mettre en cache avec une capacité bornée|TP 02]] — Mettre en cache avec une capacité bornée
+  - [ ] [[05 - Node et production/30 - Production et CI-CD/TP/TP 03 - Valider la configuration de production|TP 03]] — Valider la configuration de production
+  - [ ] [[05 - Node et production/30 - Production et CI-CD/TP/TP 04 - Fermer proprement un service|TP 04]] — Fermer proprement un service
+  - [ ] [[05 - Node et production/30 - Production et CI-CD/TP/TP 05 - Distinguer disponibilité et préparation|TP 05]] — Distinguer disponibilité et préparation
+  - [ ] [[05 - Node et production/30 - Production et CI-CD/TP/TP 06 - Automatiser les critères de publication|TP 06]] — Automatiser les critères de publication
+
+## Projets
+
+- [ ] [[Projets/01 - TaskLite/00 - Projet TaskLite|Projet 01 — TaskLite (lot 04)]]
+- [ ] [[Projets/02 - BookShelf/00 - Projet BookShelf|Projet 02 — BookShelf (lot 06)]]
+- [ ] [[Projets/03 - KanbanJS/00 - Projet KanbanJS|Projet 03 — KanbanJS (lot 08)]]
+- [ ] [[Projets/04 - ProjectHub/00 - Projet ProjectHub|Projet 04 — ProjectHub (lot 10)]]
+- [ ] [[Projets/05 - Projet autonome/00 - Projet autonome|Projet 05 — Application autonome (lot 10)]]
+
+Revenir à [[00 - Accueil|l’accueil]].

@@ -1,0 +1,4 @@
+<button class="btn btn-outline-danger" @onclick="Crash">Déclencher une erreur de test</button>
+@code {
+    private static void Crash() => throw new InvalidOperationException("Panne simulée (développement uniquement)");
+}

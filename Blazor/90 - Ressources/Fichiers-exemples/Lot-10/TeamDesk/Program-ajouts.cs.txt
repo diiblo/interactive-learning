@@ -1,0 +1,22 @@
+// Extraits à intégrer dans Program.cs du PROJET SERVEUR généré par le modèle Identity.
+// Ne pas remplacer le Program.cs du modèle : conserver son AddIdentityCore, ses composants et endpoints.
+// Package requis : Microsoft.EntityFrameworkCore.Sqlite + Microsoft.EntityFrameworkCore.Design (même majeure).
+// using Microsoft.EntityFrameworkCore;
+// using TeamDesk.Data;
+// using TeamDesk.Services;
+
+builder.Services.AddDbContextFactory<TeamDeskDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("TeamDeskBusiness")));
+builder.Services.AddScoped<ProjectAccessService>();
+builder.Services.AddHealthChecks();
+
+// Dans appsettings.Development.json ou via user-secrets pour la base de DEV :
+// "ConnectionStrings": { "TeamDeskBusiness": "Data Source=teamdesk-business.dev.db" }
+// Pour la PROD : chemin durable et accessible en écriture, surtout en conteneur.
+
+// Après la création de `app` et avant `app.Run()` :
+app.MapHealthChecks("/health/live");
+
+// Le contexte métier a ses migrations distinctes de celui d'Identity :
+// dotnet ef migrations add InitialBusiness --context TeamDeskDbContext
+// dotnet ef database update --context TeamDeskDbContext

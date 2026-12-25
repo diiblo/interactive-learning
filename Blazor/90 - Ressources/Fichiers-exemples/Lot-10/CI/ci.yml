@@ -1,0 +1,25 @@
+name: CI Blazor .NET 10
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Installer .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restaurer
+        run: dotnet restore
+      - name: Compiler Release
+        run: dotnet build -c Release --no-restore
+      - name: Exécuter les tests
+        run: dotnet test -c Release --no-build
+      # Exemple générique : adapter le chemin du projet avant d'activer l'étape suivante.
+      # - name: Publier
+      #   run: dotnet publish ./TeamDesk/TeamDesk.csproj -c Release -o ./out/publish --no-restore

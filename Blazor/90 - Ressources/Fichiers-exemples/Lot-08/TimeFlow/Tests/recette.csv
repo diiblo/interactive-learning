@@ -1,0 +1,9 @@
+ID;Compte;Action;Attendu;Statut
+T01;anonyme;ouvrir /timeflow;accès refusé;à tester
+T02;Alice;créer projet A;succès;à tester
+T03;Alice;ajouter 45 min et 30 min au projet A;total 75 min;à tester
+T04;Bob;ouvrir une saisie de Alice via son identifiant;refus;à tester
+T05;Alice;durée -1;refus sans écriture;à tester
+T06;Alice;supprimer une saisie de Alice;total recalculé;à tester
+T07;Bob;créer projet B;invisible pour Alice;à tester
+T08;membre;ouvrir /admin-temps;refus;à tester

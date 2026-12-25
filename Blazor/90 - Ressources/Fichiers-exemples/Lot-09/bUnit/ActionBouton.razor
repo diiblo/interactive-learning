@@ -1,0 +1,5 @@
+<button type="button" @onclick="OnAction">@Libelle</button>
+@code {
+    [Parameter] public string Libelle { get; set; } = "";
+    [Parameter] public EventCallback OnAction { get; set; }
+}

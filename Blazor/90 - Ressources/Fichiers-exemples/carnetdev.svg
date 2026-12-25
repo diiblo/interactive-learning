@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200" role="img" aria-label="Carnet ouvert">
+  <rect width="240" height="200" rx="24" fill="#edf3ff"/>
+  <path d="M120 56c-28-17-57-18-87-9v104c30-9 59-7 87 10 28-17 57-19 87-10V47c-30-9-59-8-87 9z" fill="#fff" stroke="#3449a8" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M120 56v105" stroke="#3449a8" stroke-width="5"/>
+  <path d="M51 78c20-4 39-1 56 7M51 105c20-4 39-1 56 7M133 85c17-8 36-11 56-7M133 112c17-8 36-11 56-7" fill="none" stroke="#9aa9e4" stroke-width="5" stroke-linecap="round"/>
+</svg>

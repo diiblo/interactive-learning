@@ -1,0 +1,68 @@
+@page "/saisie"
+<PageTitle>Saisie — CarnetDev</PageTitle>
+
+<h1>Ma saisie</h1>
+<div class="carnetdev-formulaire">
+    <label for="prenom-08">Prénom</label>
+    <input id="prenom-08" @bind="prenom" @bind:event="oninput" />
+
+    <label for="objectif-08">Objectif</label>
+    <input id="objectif-08" @bind="objectif" @bind:event="oninput"
+           @bind:after="MettreAJourApercu" />
+
+    <label for="minutes-08">Minutes</label>
+    <input id="minutes-08" type="number" min="0" @bind="minutes" />
+
+    <label for="niveau-08">Niveau</label>
+    <select id="niveau-08" @bind="niveau">
+        <option value="Débutant">Débutant</option>
+        <option value="Intermédiaire">Intermédiaire</option>
+    </select>
+
+    <label for="termine-08">
+        <input id="termine-08" type="checkbox" @bind="termine" />
+        Objectif terminé
+    </label>
+
+    <label for="code-08">Code court (max. 8 caractères)</label>
+    <input id="code-08" @bind:get="codeCourt" @bind:set="LimiterCode"
+           @bind:event="oninput" />
+
+    <button type="button" @onclick="Effacer">Effacer</button>
+</div>
+
+<h2>Aperçu</h2>
+<p>Bonjour, @prenom !</p>
+<p>@apercu</p>
+<p>Durée : @minutes min — Niveau : @niveau</p>
+<p>État : @(termine ? "Terminé" : "À faire")</p>
+<p>Code : @codeCourt</p>
+
+@code {
+    private string prenom = "";
+    private string objectif = "";
+    private int minutes = 15;
+    private bool termine;
+    private string niveau = "Débutant";
+    private string codeCourt = "";
+    private string apercu = "Saisis un objectif";
+
+    private void MettreAJourApercu() => apercu =
+        string.IsNullOrWhiteSpace(objectif)
+            ? "Saisis un objectif"
+            : $"Objectif : {objectif.Trim()}";
+
+    private void LimiterCode(string valeur) =>
+        codeCourt = valeur.Length <= 8 ? valeur : valeur[..8];
+
+    private void Effacer()
+    {
+        prenom = "";
+        objectif = "";
+        minutes = 15;
+        termine = false;
+        niveau = "Débutant";
+        codeCourt = "";
+        apercu = "Saisis un objectif";
+    }
+}

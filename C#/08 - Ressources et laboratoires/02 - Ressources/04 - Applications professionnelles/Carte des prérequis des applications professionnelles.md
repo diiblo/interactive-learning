@@ -1,0 +1,18 @@
+# Carte des prérequis — Applications professionnelles
+
+Cette carte concerne les **chapitres 22–32**. Les prérequis précédents sont enseignés dans les parties 1 à 3. Les ateliers d'un chapitre ne doivent mobiliser que les notions ci-dessous et les exemples ou outils présentés **avant l'atelier**.
+
+| Chapitre | Connaissances nouvelles | Préparation |
+| [[Chapitre 22 - Lire et écrire des fichiers sans perdre de données|22]] | `Path.Combine`, `Directory.CreateDirectory`, `File.WriteAllText`, `File.ReadAllText`, `File.AppendAllText` | Chapitres 01–09 : chaînes, méthodes, conditions et exceptions ; chapitre 21 : séparation des responsabilités. |
+| [[Chapitre 23 - Enregistrer et relire des objets au format JSON|23]] | `Serialize`, `Deserialize<T>`, `options WriteIndented`, `désérialisation nullable`, `fichier JSON` | Chapitres 15–21 : classes et propriétés ; chapitre 22 : fichiers et erreurs. |
+| [[Chapitre 24 - Réagir aux événements avec délégués et abonnements|24]] | `Action<T>`, `event`, `EventHandler<T>`, `abonnement +=`, `désabonnement -=` | Chapitres 07, 15–21 : méthodes, classes, propriétés et interfaces. Aucun contrôle graphique requis. |
+| [[Chapitre 25 - Construire une interface Windows Forms|25]] | `projet WinForms`, `Form`, `Label`, `TextBox`, `Button` | Chapitres 15–24 : classes, méthodes et gestionnaires d’événements. **Windows 10/11 et SDK .NET 10 requis** pour l’exécution WinForms. |
+| [[Chapitre 26 - Gérer les actions et la navigation dans Windows Forms|26]] | `Click`, `TryParse`, `ShowDialog`, `DialogResult`, `propriété publique de formulaire` | Chapitre 24 : événements ; chapitre 25 : Form, TextBox, Button, Label ; chapitre 05 : TryParse. |
+| [[Chapitre 27 - Exécuter des traitements asynchrones et des requêtes HTTP|27]] | `Task`, `async`, `await`, `Task.Delay`, `CancellationToken` | Chapitre 20 : exceptions ; chapitre 24 : gestion d’événements ; chapitre 26 : boutons WinForms. |
+| [[Chapitre 28 - Séparer le métier et accéder à SQL Server avec ADO.NET|28]] | `séparation UI/metier/donnees`, `SQL Server local`, `Microsoft.Data.SqlClient`, `paramètres SQL`, `ExecuteReader` | Chapitre 21 : bibliothèques et tests ; chapitre 20 : exceptions ; chapitre 27 : opérations async (utile mais non exigé pour le premier accès). **SQL Server doit être installé séparément**. |
+| [[Chapitre 29 - Afficher et actualiser les données dans DataGridView|29]] | `BindingList<T>`, `BindingSource`, `DataGridView`, `DataSource`, `ResetBindings` | Chapitres 25–26 : WinForms ; 11 : listes ; 15 : classes ; 28 : dépôt ADO.NET pour l’extension facultative. |
+| [[Chapitre 30 - Gérer la configuration, les ressources et les cultures|30]] | `Environment.GetEnvironmentVariable`, `json de configuration`, `CultureInfo`, `format invariant`, `ResourceManager` | Chapitre 09 : dates ; chapitre 23 : JSON ; chapitre 25 : interface Windows ; chapitre 28 : chaîne de connexion hors du code. |
+| [[Chapitre 31 - Compiler, tester, publier et distribuer une application|31]] | `dotnet restore`, `dotnet build`, `dotnet run`, `vérifications`, `dotnet publish` | Chapitre 21 : bibliothèque et tests ; chapitres 22–30 : exemples à livrer ; connaissance du terminal .NET. |
+| [[Chapitre 32 - Découvrir les nouveautés du langage version 14|32]] | `propriété field`, `nameof(List<>)`, `assignation conditionnelle nulle`, `compatibilité C#14` | Chapitres 03, 15–16 : propriétés ; chapitre 20 : validation par exception ; chapitre 21 : namespaces, classes génériques. SDK .NET 10 recommandé. |
+
+**Règle de progression :** un projet devient accessible seulement après le chapitre mentionné dans le sommaire. Le travail facultatif n’empêche pas de continuer.

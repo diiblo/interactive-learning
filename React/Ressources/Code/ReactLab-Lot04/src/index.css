@@ -1,0 +1,25 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+  --fond: #f5f7fc;
+  --surface: #ffffff;
+  --surface-accent: #e8efff;
+  --texte: #19253b;
+  --texte-secondaire: #4c5b70;
+  --accent: #2456b0;
+  --accent-fonce: #1a4389;
+  --bordure: #d9e0ec;
+  --rayon: 1rem;
+  --ombre: 0 10px 28px rgba(24, 44, 77, .055);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: var(--fond); color: var(--texte); }
+a { color: var(--accent-fonce); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

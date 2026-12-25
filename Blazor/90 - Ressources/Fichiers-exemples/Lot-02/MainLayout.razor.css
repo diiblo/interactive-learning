@@ -1,0 +1,9 @@
+.site-shell { min-height: 100vh; }
+.site-header { padding: 1rem 1.5rem; background: #14213d; color: white; }
+.site-content { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.5rem; }
+.site-menu { padding: 1rem; background: #edf2f7; }
+main { padding: 1rem; min-width: 0; }
+@media (max-width: 720px) {
+    .site-content { grid-template-columns: 1fr; gap: 0; }
+    .site-menu { padding: .75rem 1rem; }
+}

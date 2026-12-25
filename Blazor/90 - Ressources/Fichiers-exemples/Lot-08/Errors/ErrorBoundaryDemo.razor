@@ -1,0 +1,13 @@
+@page "/erreurs-demo"
+@rendermode InteractiveServer
+<PageTitle>Tester ErrorBoundary</PageTitle>
+<h1>Erreurs — laboratoire</h1>
+<ErrorBoundary>
+  <ChildContent>
+    <CrashButton />
+  </ChildContent>
+  <ErrorContent>
+    <p role="alert">Cette partie est momentanément indisponible.</p>
+  </ErrorContent>
+</ErrorBoundary>
+<p>Cette démonstration ne doit pas être exposée en production.</p>

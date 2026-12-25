@@ -1,0 +1,16 @@
+{
+  "course": "Blazor Learning by Doing",
+  "lot": 5,
+  "chapters": [
+    13,
+    14,
+    15
+  ],
+  "project": "CarnetDev V5/V6",
+  "lessons": 3,
+  "exercises": 18,
+  "solutions": 18,
+  "source_cumulative": "Blazor_Chapitres_01-12_Cumulatif_Obsidian.zip",
+  "execution_tested": false,
+  "links_checked_by_script": true
+}

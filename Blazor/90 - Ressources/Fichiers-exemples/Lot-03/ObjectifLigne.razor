@@ -1,0 +1,14 @@
+<li>
+    <span>@Titre — @(Termine ? "Terminé" : "À faire")</span>
+    <button type="button" aria-pressed="@Termine"
+            @onclick="() => OnToggle.InvokeAsync(Id)">
+        @(Termine ? "Rouvrir" : "Terminer")
+    </button>
+</li>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    [Parameter] public string Titre { get; set; } = "";
+    [Parameter] public bool Termine { get; set; }
+    [Parameter] public EventCallback<int> OnToggle { get; set; }
+}

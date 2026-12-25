@@ -1,0 +1,44 @@
+@page "/atelier-produit"
+@rendermode InteractiveServer
+@using BlazorLab.Models
+@using Microsoft.AspNetCore.Components.Forms
+@using System.ComponentModel.DataAnnotations
+
+<h1>Formulaire produit — exercice local</h1>
+<EditForm Model="produit" OnValidSubmit="Valider" FormName="atelier-produit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <label for="nom">Nom</label>
+    <InputText id="nom" @bind-Value="produit.Nom" />
+    <ValidationMessage For="@(() => produit.Nom)" />
+    <label for="prix">Prix</label>
+    <InputNumber id="prix" @bind-Value="produit.Prix" />
+    <ValidationMessage For="@(() => produit.Prix)" />
+    <label for="stock">Stock</label>
+    <InputNumber id="stock" @bind-Value="produit.Stock" />
+    <label for="categorie">Catégorie</label>
+    <InputSelect id="categorie" @bind-Value="produit.CategorieId">
+        <option value="0">-- Choisir --</option>
+        @foreach (var cat in categories)
+        {
+            <option value="@cat.Id">@cat.Nom</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="@(() => produit.CategorieId)" />
+    <button type="submit">Vérifier</button>
+</EditForm>
+<p role="status">@message</p>
+@code {
+    private ProduitEditModel produit = new();
+    private string message = "";
+    private readonly (int Id, string Nom)[] categories = { (1, "Matériel"), (2, "Papeterie") };
+    private void Valider()
+    {
+        if (string.IsNullOrWhiteSpace(produit.Nom))
+        {
+            message = "Nom invalide : espaces seuls";
+            return;
+        }
+        message = "Formulaire valide (aucune donnée SQL enregistrée)";
+    }
+}

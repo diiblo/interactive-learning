@@ -1,0 +1,6 @@
+@using Microsoft.AspNetCore.Components.Authorization
+<AuthorizeView Roles="Administrateur">
+    <Authorized>
+        <a href="/admin">Administration</a>
+    </Authorized>
+</AuthorizeView>

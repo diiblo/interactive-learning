@@ -1,0 +1,33 @@
+@page "/upload-notes-demo"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Forms
+@using IdentityLab.Services
+@attribute [Authorize]
+@inject PrivateFileStorage Storage
+@inject ILogger<UploadNotes> Logger
+<PageTitle>Importer une note</PageTitle>
+<h1>Importer un fichier texte</h1>
+<p>Laboratoire uniquement. Ne pas envoyer de documents sensibles.</p>
+<InputFile OnChange="OnSelected" accept=".txt" />
+@if (message is not null) { <p role="status">@message</p> }
+@code {
+    private string? message;
+    private async Task OnSelected(InputFileChangeEventArgs args)
+    {
+        try
+        {
+            await Storage.SaveTextAsync(args.File);
+            message = "Fichier reçu.";
+        }
+        catch (InvalidDataException)
+        {
+            message = "Fichier refusé (format ou taille).";
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Échec de réception du document de laboratoire");
+            message = "Réception momentanément indisponible.";
+        }
+    }
+}

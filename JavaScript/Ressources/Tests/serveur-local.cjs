@@ -1,0 +1,9 @@
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const RACINE=path.resolve(__dirname,'../..');const PORT=Number(process.env.PORT)||5500;
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+http.createServer((req,res)=>{let url;try{url=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(400);res.end('Requête invalide');return;}
+const target=path.resolve(RACINE,'.'+url);if(target!==RACINE&&!target.startsWith(RACINE+path.sep)){res.writeHead(403);res.end('Accès interdit');return;}
+fs.stat(target,(err,stat)=>{if(err){res.writeHead(404);res.end('Introuvable');return;}
+if(stat.isDirectory()){const index=path.join(target,'index.html');if(fs.existsSync(index)){return send(index);}fs.readdir(target,{withFileTypes:true},(er,files)=>{if(er){res.writeHead(500);res.end();return;}const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');const links=files.filter(f=>!f.name.startsWith('.')).map(f=>`<li><a href="${encodeURIComponent(f.name)}${f.isDirectory()?'/':''}">${escape(f.name)}${f.isDirectory()?'/':''}</a></li>`).join('');res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'});res.end(`<!doctype html><html lang="fr"><meta charset="utf-8"><title>Exercices</title><main><h1>Exercices JavaScript</h1><a href="../">Retour</a><ul>${links}</ul></main></html>`);});return;}send(target);});
+function send(file){res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','X-Content-Type-Options':'nosniff'});fs.createReadStream(file).pipe(res);}
+}).listen(PORT,'127.0.0.1',()=>console.log(`Cours : http://localhost:${PORT}/`));

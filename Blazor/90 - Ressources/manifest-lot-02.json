@@ -1,0 +1,21 @@
+{
+  "formation": "Blazor Learning by Doing",
+  "version": "2.0",
+  "lot": 2,
+  "chapitres_disponibles": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "chapitres_prevus": 30,
+  "ateliers_disponibles": 36,
+  "corriges_disponibles": 36,
+  "projets_disponibles": 0,
+  "projets_prevus": 5,
+  "arborescence": "Une racine, 5 parties à terme, un seul tableau de bord ; aucune imbrication par lot",
+  "sdk_cible": ".NET 10",
+  "verification": "Vérification statique des archives, liens internes et fichiers. Compilation réelle .NET non effectuée."
+}

@@ -1,0 +1,10 @@
+<label for="nouvel-objectif-09">Nouvel objectif</label>
+<input id="nouvel-objectif-09" value="@Value" @oninput="ChangerAsync" />
+
+@code {
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    private Task ChangerAsync(ChangeEventArgs e) =>
+        ValueChanged.InvokeAsync(e.Value?.ToString() ?? "");
+}

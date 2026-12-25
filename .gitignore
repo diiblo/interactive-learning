@@ -1,0 +1,10 @@
+**/node_modules/
+app-cours-gamifie/dist/
+app-cours-gamifie/coverage/
+app-cours-gamifie/src/generated/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db

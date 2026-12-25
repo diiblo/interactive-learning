@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color:#203047; background:#f4f6fa; }
+main { max-width: 820px; margin: 3rem auto; padding: 1.6rem; background:white; border-radius:1rem; }
+a { color:#1244ba; }
+button { padding: .55rem .9rem; cursor:pointer; border-radius:.4rem; border:1px solid #55718e; }
+button:focus-visible, a:focus-visible { outline:3px solid #e4a000; outline-offset:2px; }
+li { margin:.7rem 0; }

@@ -1,0 +1,53 @@
+@page "/teamdesk/tasks"
+@rendermode InteractiveServer
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@using TeamDesk.Services
+@using TeamDesk.Domain
+@inject Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider AuthProvider
+@inject ProjectAccessService Access
+
+<PageTitle>Mes tâches — TeamDesk</PageTitle>
+<h1>Mes tâches</h1>
+@if (error is not null)
+{
+    <p role="alert">@error</p>
+}
+else if (tasks is null)
+{
+    <p>Chargement…</p>
+}
+else if (tasks.Count == 0)
+{
+    <p>Aucune tâche accessible.</p>
+}
+else
+{
+    <table>
+        <caption>Liste des tâches autorisées</caption>
+        <thead><tr><th scope="col">Titre</th><th scope="col">État</th></tr></thead>
+        <tbody>
+        @foreach (var task in tasks)
+        {
+            <tr @key="task.Id"><td>@task.Title</td><td>@task.Status</td></tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<TaskRow>? tasks;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var state = await AuthProvider.GetAuthenticationStateAsync();
+            tasks = await Access.GetMyTasksAsync(state.User);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            error = "Connecte-toi pour accéder à tes tâches.";
+        }
+    }
+}

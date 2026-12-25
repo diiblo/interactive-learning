@@ -1,0 +1,27 @@
+# TP 24-02 — Requete declenchee
+
+**Niveau :** Débutant · **Cours :** [[24 - Asynchronisme, ressources et API]]
+
+> [!warning] À faire avant correction
+> Ne consulte pas [[Corrige 24-02 - Requete declenchee]] avant d’avoir testé ta propre version.
+
+## Mission
+Lancer une tâche ponctuelle au clic et afficher son statut.
+
+## Étapes de travail
+1. Écrire le résultat attendu sur papier ; identifier la source des données et l’événement concerné.
+2. Créer ou réutiliser une application Dioxus 0.7 ; programmer une première version minimale.
+3. Vérifier avec `cargo check`, `dx serve` ; ouvrir l’interface et tester les interactions.
+4. Corriger les erreurs ; noter une amélioration possible.
+
+## Critères d'acceptation
+- Le statut initial devient `Traitement terminé`, sans bloquer le rendu.
+- Les erreurs sont expliquées à l’utilisateur plutôt que provoquées par `panic!`.
+- Le code reste lisible et la démonstration peut être reproduite.
+
+## Questions pour progresser
+1. Où se trouve l’état ? Qui le modifie ?
+2. Comment montrer que le comportement est correct ?
+3. Comment rendre ton composant plus facile à réutiliser ?
+
+**Retour :** [[24 - Index des TP]].

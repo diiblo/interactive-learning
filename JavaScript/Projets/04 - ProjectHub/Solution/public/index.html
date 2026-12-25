@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProjectHub · Projet 04</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main><header><h1>ProjectHub</h1><p>Projets et tâches — JavaScript pur</p></header>
+<section id="login"><h2>Connexion locale</h2><form id="login-form"><label>Identifiant<input name="username" autocomplete="username" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button>Se connecter</button></form></section>
+<section id="workspace" hidden><div class="bar"><h2>Mes projets</h2><button id="logout">Déconnexion</button></div><form id="project-form"><label>Nom du projet<input name="name" minlength="2" maxlength="80" required></label><button>Créer</button></form><ul id="projects"></ul><section id="tasks-zone" hidden><h2 id="project-title">Tâches</h2><form id="task-form"><label>Titre<input name="title" minlength="2" maxlength="100" required></label><button>Ajouter une tâche</button></form><ul id="tasks"></ul></section></section><p id="message" role="status" aria-live="polite"></p>
+</main></body></html>

@@ -1,0 +1,16 @@
+@page "/radzen-demo"
+@rendermode InteractiveServer
+@using Radzen
+@using Radzen.Blazor
+
+<RadzenCard>
+    <h1>Radzen dans CarnetDev</h1>
+    <p>Un composant Radzen utilise les mêmes principes d'événements Blazor.</p>
+    <RadzenButton Text="Tester" Click="@Incrementer" />
+    <p role="status">Clics : @clics</p>
+</RadzenCard>
+
+@code {
+    private int clics;
+    private void Incrementer() => clics++;
+}

@@ -1,0 +1,7 @@
+# Corrigé Atelier 08-01 — Adapter un même message à trois profils (introverti, extraverti, analytique)
+
+1. **Besoins et freins** : *Introverti* : apprécie le calme, l'écoute et le temps de réflexion ; braqué par la pression immédiate. *Extraverti* : apprécie l'enthousiasme, la vision globale et le rebond interactif ; braqué par un exposé monotone. *Analytique* : apprécie les chiffres, la logique et la précision ; braqué par les promesses floues.
+2. **3 introductions adaptées** : *Claire (introvertie)* : « Merci de prendre ce moment au calme. Je t'ai résumé l'idée en trois points pour que tu puisses y réfléchir à ton rythme ; dis-moi ce que tu en penses aujourd'hui ou demain. » *Mehdi (extraverti)* : « Ravi d'en discuter avec toi ! J'ai une idée dynamique qui va booster l'équipe, j'aimerais qu'on brainstorme ensemble sur le potentiel et que tu me dises ce qui t'enthousiasme le plus. » *Driss (analytique)* : « Voici la proposition structurée en trois étapes : problème mesuré, solution chiffrée et risques anticipés. Regardons d'abord les données clés pour valider la logique. »
+3. **Fond vs forme** : le fond (la valeur du projet) reste parfaitement authentique et identique ; seuls le rythme, l'angle d'entrée et le niveau de détail s'adaptent à l'interlocuteur.
+
+**Pourquoi cette solution :** Adapter son message au style cognitif et relationnel de l'autre multiplie la réception sans jamais renier sa propre authenticité.

@@ -1,0 +1,22 @@
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { createApp } from './server.mjs';
+const port=Number(process.env.PORT??'3000');
+const host=process.env.HOST??'127.0.0.1';
+const dbFile=process.env.DB_FILE??'./data/projecthub.sqlite';
+const mode=process.env.NODE_ENV??'development';
+if(!Number.isInteger(port)||port<1||port>65535)throw Error('PORT invalide');
+if(!['production','development','test'].includes(mode))throw Error('NODE_ENV invalide');
+if(mode==='production' && host==='0.0.0.0')console.warn('Assurer HTTPS/reverse proxy et protections complémentaires');
+if(!dbFile||typeof dbFile!=='string')throw Error('DB_FILE invalide');
+await mkdir(path.dirname(path.resolve(dbFile)),{recursive:true});
+let seedUsers=[];
+if(process.env.DEMO_USERS_JSON && mode!=='production')seedUsers=JSON.parse(process.env.DEMO_USERS_JSON);
+const {server,store}=createApp({dbFile,seedUsers,secureCookies:mode==='production'});
+server.listen(port,host,()=>console.log(`ProjectHub sur http://${host}:${port}`));
+let stopping=false;
+for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{
+  if(stopping)return;stopping=true;
+  server.close(()=>{store.close();process.exit(0)});
+  setTimeout(()=>{console.error('Arrêt forcé');process.exit(1)},10000).unref();
+});

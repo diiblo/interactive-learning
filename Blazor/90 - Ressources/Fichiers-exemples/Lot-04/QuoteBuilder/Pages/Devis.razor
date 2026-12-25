@@ -1,0 +1,107 @@
+@page "/devis"
+@using BlazorLab.Models
+@inject BlazorLab.Services.DevisService Devis
+
+<PageTitle>Quote Builder — Devis pédagogique</PageTitle>
+<h1>Quote Builder</h1>
+<p>Construis un devis. Les prix et la TVA sont fictifs ; aucun paiement ni stockage persistant.</p>
+
+<h2>1. Ajouter un produit</h2>
+<EditForm Model="@saisie" FormName="ligne-devis" OnValidSubmit="AjouterLigne">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <label for="article-devis">Produit</label>
+    <InputSelect id="article-devis" @bind-Value="saisie.ProduitId">
+        @foreach (var produit in Devis.Produits)
+        {
+            <option value="@produit.Id">@produit.Nom — @produit.PrixUnitaireHT.ToString("F2") € HT</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="@(() => saisie.ProduitId)" />
+    <label for="quantite-devis">Quantité</label>
+    <InputNumber id="quantite-devis" @bind-Value="saisie.Quantite" />
+    <ValidationMessage For="@(() => saisie.Quantite)" />
+    <button type="submit">Ajouter au devis</button>
+</EditForm>
+
+<h2>2. Lignes du devis</h2>
+@if (Devis.Lignes.Count == 0)
+{
+    <p>Le devis ne comporte pas encore de ligne.</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Produit</th><th>Qté</th><th>HT unitaire</th><th>Total HT</th><th>Action</th></tr></thead>
+        <tbody>
+        @foreach (var ligne in Devis.Lignes)
+        {
+            <tr @key="ligne.Id">
+                <td>@ligne.NomProduit</td>
+                <td>@ligne.Quantite</td>
+                <td>@ligne.PrixUnitaireHT.ToString("F2") €</td>
+                <td>@ligne.TotalHT.ToString("F2") €</td>
+                <td><button type="button" @onclick="() => SupprimerLigne(ligne.Id)">Retirer</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<h2>3. Remise et totaux</h2>
+<label for="remise-devis">Remise : @Devis.RemisePourcent %</label>
+<input id="remise-devis" type="range" min="0" max="30" step="5" value="@Devis.RemisePourcent" @oninput="ModifierRemise" />
+@{ var totaux = Devis.Totaux; }
+<dl>
+    <dt>Sous-total HT</dt><dd>@totaux.SousTotalHT.ToString("F2") €</dd>
+    <dt>Remise</dt><dd>@totaux.Remise.ToString("F2") €</dd>
+    <dt>HT après remise</dt><dd>@totaux.TotalHT.ToString("F2") €</dd>
+    <dt>TVA fictive (20 %)</dt><dd>@totaux.TVA.ToString("F2") €</dd>
+    <dt>Total TTC</dt><dd><strong>@totaux.TotalTTC.ToString("F2") €</strong></dd>
+</dl>
+
+<h2>4. Valider les coordonnées client</h2>
+<EditForm Model="@client" FormName="client-devis" OnValidSubmit="Confirmer">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <label for="client-devis">Nom du client</label>
+    <InputText id="client-devis" @bind-Value="client.Nom" />
+    <ValidationMessage For="@(() => client.Nom)" />
+    <label for="email-devis">Email</label>
+    <InputText id="email-devis" @bind-Value="client.Email" />
+    <ValidationMessage For="@(() => client.Email)" />
+    <button type="submit">Vérifier le devis</button>
+</EditForm>
+<p role="status">@notification</p>
+
+@code {
+    private SaisieLigne saisie = new();
+    private ClientDevis client = new();
+    private string notification = "";
+
+    private void AjouterLigne()
+    {
+        Devis.Ajouter(saisie.ProduitId, saisie.Quantite);
+        saisie = new();
+        notification = "Produit ajouté au devis.";
+    }
+
+    private void SupprimerLigne(Guid id)
+    {
+        Devis.Supprimer(id);
+        notification = "Ligne retirée.";
+    }
+
+    private void ModifierRemise(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var taux))
+            Devis.DefinirRemise(taux);
+    }
+
+    private void Confirmer()
+    {
+        notification = Devis.Lignes.Count == 0
+            ? "Ajoute au moins une ligne avant de confirmer."
+            : $"Devis vérifié pour {client.Nom} : {Devis.Totaux.TotalTTC:F2} € TTC (simulation).";
+    }
+}

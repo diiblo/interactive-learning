@@ -1,0 +1,8 @@
+/* Exploration facultative en lecture seule : ne jamais ecrire dans AdventureWorksDW2025. */
+IF DB_ID(N'AdventureWorksDW2025') IS NULL BEGIN PRINT N'AdventureWorksDW2025 absente'; RETURN; END;
+SELECT TABLE_SCHEMA,TABLE_NAME FROM AdventureWorksDW2025.INFORMATION_SCHEMA.TABLES
+WHERE TABLE_NAME IN (N'DimDate',N'DimCurrency',N'FactCurrencyRate') ORDER BY TABLE_NAME;
+SELECT TABLE_NAME,COLUMN_NAME,DATA_TYPE
+FROM AdventureWorksDW2025.INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME IN (N'DimDate',N'DimCurrency',N'FactCurrencyRate')
+ORDER BY TABLE_NAME,ORDINAL_POSITION;

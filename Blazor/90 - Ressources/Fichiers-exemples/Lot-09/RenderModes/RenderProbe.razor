@@ -1,0 +1,13 @@
+@page "/render-probe"
+@rendermode InteractiveServer
+
+<h1>RenderModesLab</h1>
+<p>Lieu : @RendererInfo.Name</p>
+<p>Interactif : @RendererInfo.IsInteractive</p>
+<p aria-label="compteur">@counter</p>
+<button @onclick="Incrementer">Ajouter</button>
+
+@code {
+    private int counter;
+    private void Incrementer() => counter++;
+}

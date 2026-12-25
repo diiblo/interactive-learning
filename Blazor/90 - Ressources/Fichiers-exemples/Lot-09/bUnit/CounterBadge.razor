@@ -1,0 +1,9 @@
+<p aria-label="compteur">@current</p>
+<button type="button" @onclick="Incrementer">Ajouter</button>
+
+@code {
+    [Parameter] public int InitialValue { get; set; }
+    private int current;
+    protected override void OnInitialized() => current = InitialValue;
+    private void Incrementer() => current++;
+}

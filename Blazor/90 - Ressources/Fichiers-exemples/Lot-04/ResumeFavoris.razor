@@ -1,0 +1,6 @@
+@page "/resume-favoris"
+@using BlazorLab.Services
+@inject FavorisService Favoris
+<h1>Résumé des favoris</h1>
+<p>Total des favoris dans le circuit courant : @Favoris.Titres.Count</p>
+<NavLink href="/favoris">Retour</NavLink>

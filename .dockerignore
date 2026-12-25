@@ -1,0 +1,11 @@
+.git
+**/.git
+**/node_modules
+app-cours-gamifie/dist
+app-cours-gamifie/coverage
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

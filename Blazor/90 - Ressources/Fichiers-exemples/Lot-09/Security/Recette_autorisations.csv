@@ -1,0 +1,7 @@
+cas,identite,operation,attendu
+S1,Anonyme,GET /api/mes-temps,refus ou redirection de connexion
+S2,Alice,GET /api/mes-temps,seulement les donnees de Alice
+S3,Bob,GET /api/temps/{idAlice},404 ou 403
+S4,Alice,GET /api/temps/{idAlice},200
+S5,Alice,date invalide en creation,validation refuse
+S6,Bob,operation admin,403

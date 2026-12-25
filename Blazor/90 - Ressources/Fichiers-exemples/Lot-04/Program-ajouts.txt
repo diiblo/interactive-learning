@@ -1,0 +1,5 @@
+// Dans Program.cs, après création de builder, AVANT var app = builder.Build();
+// Ajouter une seule fois les deux enregistrements ci-dessous :
+builder.Services.AddScoped<BlazorLab.Services.FavorisService>();
+builder.Services.AddScoped<BlazorLab.Services.DevisService>();
+// Le projet est celui des chapitres 01–09 : ne remplace pas Program.cs par ce fragment.

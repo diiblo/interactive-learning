@@ -1,0 +1,67 @@
+@page "/actions"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Actions — CarnetDev</PageTitle>
+
+<h1>Mes actions</h1>
+<p>Clics effectués : @clics</p>
+<button type="button" @onclick="Incrementer">+1</button>
+<button type="button" @onclick="Reinitialiser">Réinitialiser</button>
+
+<h2>Choisir une section</h2>
+<button type="button" @onclick='() => Selectionner("Lecture")'>Lecture</button>
+<button type="button" @onclick='() => Selectionner("Exercices")'>Exercices</button>
+<p>Section choisie : @sectionChoisie</p>
+
+<h2>Observer un clic</h2>
+<button type="button" @onclick="LireClic">Localiser</button>
+<p>@position</p>
+
+<h2>Rechercher au clavier</h2>
+<label for="recherche-07">Terme</label>
+<input id="recherche-07" value="@terme"
+       @oninput="e => terme = e.Value?.ToString() ?? string.Empty"
+       @onkeydown="GererTouche" />
+<p role="status">@resultatRecherche</p>
+
+<h2>Charger des objectifs (simulation)</h2>
+<button type="button" disabled="@chargement" @onclick="ChargerAsync">
+    @(chargement ? "Chargement…" : "Charger")
+</button>
+<p role="status">@statut</p>
+
+@code {
+    private int clics;
+    private string sectionChoisie = "Aucune";
+    private string position = "Pas encore de clic";
+    private string terme = "";
+    private string resultatRecherche = "Appuie sur Entrée";
+    private bool chargement;
+    private string statut = "Prêt";
+
+    private void Incrementer() => clics++;
+    private void Reinitialiser() => clics = 0;
+    private void Selectionner(string valeur) => sectionChoisie = valeur;
+    private void LireClic(MouseEventArgs e) =>
+        position = $"x={e.ClientX}, y={e.ClientY}";
+
+    private void GererTouche(KeyboardEventArgs e)
+    {
+        if (e.Key != "Enter") return;
+        resultatRecherche = string.IsNullOrWhiteSpace(terme)
+            ? "Saisis un terme."
+            : $"Recherche demandée : {terme.Trim()}";
+    }
+
+    private async Task ChargerAsync()
+    {
+        if (chargement) return;
+        chargement = true;
+        statut = "Chargement en cours…";
+        try
+        {
+            await Task.Delay(800);
+            statut = "Objectifs chargés (simulation).";
+        }
+        finally { chargement = false; }
+    }
+}

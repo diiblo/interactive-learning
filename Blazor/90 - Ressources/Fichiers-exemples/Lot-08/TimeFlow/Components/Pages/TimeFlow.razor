@@ -1,0 +1,107 @@
+@page "/timeflow"
+@rendermode InteractiveServer
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@using IdentityLab.TimeFlow.Models
+@using IdentityLab.TimeFlow.Services
+@inject TimeFlowService TimeFlowService
+@inject ILogger<TimeFlow> Logger
+<PageTitle>TimeFlow — Suivi du temps</PageTitle>
+<h1>Mes projets et mes temps</h1>
+@if (error is not null) { <p role="alert">@error</p> }
+@if (projects is null) { <p>Chargement…</p> }
+else
+{
+  <div>
+    <label>Nom d'un nouveau projet : <input @bind="newProject" /></label>
+    <button @onclick="CreateProject">Ajouter</button>
+  </div>
+  <div>
+    <label>Projet :
+      <select @bind="selectedProject">
+        <option value="">Choisir…</option>
+        @foreach (var p in projects) { <option value="@p.Id">@p.Name</option> }
+      </select>
+    </label>
+    <label>Durée (minutes) : <input type="number" min="1" max="1440" @bind="minutes" /></label>
+    <label>Note : <input maxlength="300" @bind="note" /></label>
+    <button @onclick="AddTime">Enregistrer un temps</button>
+  </div>
+  <h2>Mes saisies</h2>
+  <ul>
+    @foreach (var entry in entries ?? [])
+    {
+      <li>
+        @entry.Day — @entry.Minutes min — @entry.Note
+        <button @onclick="() => AskDelete(entry.Id)">Supprimer</button>
+        @if (pendingDeleteId == entry.Id)
+        {
+          <span>Confirmer la suppression ?</span>
+          <button @onclick="() => Remove(entry.Id)">Confirmer</button>
+          <button @onclick="CancelDelete">Annuler</button>
+        }
+      </li>
+    }
+  </ul>
+  <p>Total : @((entries ?? []).Sum(x => x.Minutes)) minutes</p>
+  <h2>Cette semaine (du @WeekStart au @WeekStart.AddDays(6))</h2>
+  <p>Total hebdomadaire : @WeekMinutes minutes</p>
+  <ul>
+    @foreach (var p in projects)
+    {
+      <li>@p.Name : @((entries ?? []).Where(x => x.ProjectId == p.Id && x.Day >= WeekStart && x.Day < WeekStart.AddDays(7)).Sum(x => x.Minutes)) min</li>
+    }
+  </ul>
+}
+@code {
+  private List<TimeProject>? projects;
+  private List<TimeEntry>? entries;
+  private string newProject = "";
+  private string selectedProject = "";
+  private string note = "";
+  private int minutes = 30;
+  private string? error;
+  private Guid? pendingDeleteId;
+  private DateOnly WeekStart
+  {
+      get
+      {
+          var today = DateOnly.FromDateTime(DateTime.Today);
+          var shift = ((int)today.DayOfWeek + 6) % 7;
+          return today.AddDays(-shift); // lundi
+      }
+  }
+  private int WeekMinutes => (entries ?? [])
+      .Where(e => e.Day >= WeekStart && e.Day < WeekStart.AddDays(7))
+      .Sum(e => e.Minutes);
+
+  protected override async Task OnInitializedAsync() => await Reload();
+  private async Task Reload()
+  {
+      projects = await TimeFlowService.MyProjectsAsync();
+      entries = await TimeFlowService.MyEntriesAsync();
+  }
+  private async Task CreateProject()
+  {
+    try { await TimeFlowService.AddProjectAsync(newProject); newProject = ""; error = null; await Reload(); }
+    catch (ArgumentException) { error = "Nom de projet invalide."; }
+    catch (Exception ex) { Logger.LogError(ex, "Création de projet impossible"); error = "Service indisponible."; }
+  }
+  private async Task AddTime()
+  {
+    if (!Guid.TryParse(selectedProject, out var id)) { error = "Choisir un projet."; return; }
+    try { await TimeFlowService.AddEntryAsync(id, DateOnly.FromDateTime(DateTime.Today), minutes, note); note = ""; error = null; await Reload(); }
+    catch (ArgumentException) { error = "Durée ou note invalide."; }
+    catch (UnauthorizedAccessException) { error = "Projet inaccessible."; }
+    catch (Exception ex) { Logger.LogError(ex, "Saisie impossible"); error = "Service indisponible."; }
+  }
+  private void AskDelete(Guid id) => pendingDeleteId = id;
+  private void CancelDelete() => pendingDeleteId = null;
+  private async Task Remove(Guid id)
+  {
+    if (pendingDeleteId != id) return;
+    try { await TimeFlowService.DeleteEntryAsync(id); error = null; await Reload(); }
+    catch (UnauthorizedAccessException) { error = "Saisie inaccessible."; }
+    catch (Exception ex) { Logger.LogError(ex, "Suppression impossible"); error = "Service indisponible."; }
+    finally { pendingDeleteId = null; }
+  }
+}

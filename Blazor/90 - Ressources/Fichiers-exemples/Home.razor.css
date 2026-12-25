@@ -1,0 +1,7 @@
+.intro-carnetdev {
+    max-width: 45rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: #f3f6ff;
+}
+.intro-carnetdev a { margin-right: 1rem; }
